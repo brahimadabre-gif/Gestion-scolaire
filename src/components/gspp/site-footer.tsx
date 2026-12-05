@@ -37,6 +37,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/telecharger?logiciel=cantine" className="text-sm font-medium text-emerald-700 transition-colors hover:text-primary dark:text-emerald-400">
+                  Ma Cantine Scolaire (BETA 1)
+                </Link>
+              </li>
             </ul>
           </nav>
 

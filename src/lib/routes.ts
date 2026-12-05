@@ -30,7 +30,7 @@ export const ROUTE_META: Record<Exclude<Route, "/">, RouteMeta> = {
   "/telecharger": {
     title: "Télécharger le logiciel",
     description:
-      "Téléchargez Gestion Scolaire Pro Plus pour Windows (Microsoft Store) ou Android, puis activez-le avec votre clé.",
+      "Téléchargez Gestion Scolaire Pro Plus pour Windows (Microsoft Store) ou Android, puis activez-le avec votre clé. Nouveau : Ma Cantine Scolaire (BETA 1), le logiciel de la cantine scolaire.",
     index: true, priority: 0.9, changeFrequency: "weekly",
   },
   "/notice": {

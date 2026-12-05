@@ -17,6 +17,7 @@ import {
   Users, BookOpen, GraduationCap, FileText, Building2,
   ShieldCheck, Sparkles, Download, CheckCircle2, Monitor,
   Cloud, UserPlus, KeyRound, Zap, ClipboardList, Layers,
+  UtensilsCrossed, Smartphone,
 } from "lucide-react";
 
 // ── Hero ─────────────────────────────────────────────────────
@@ -59,6 +60,58 @@ function Hero() {
                 <Cloud className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" aria-hidden="true" /> Fonctionne hors connexion
               </li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Nouveau logiciel : Ma Cantine Scolaire (BETA 1) ─────────
+function CantineSpotlight() {
+  const points = [
+    "Rationnaires du jour, par école (École 1, 2, 3…)",
+    "Import intelligent des listes, avec les dates de naissance",
+    "CFC, vivres et stock, registres de la cantine",
+    "Documents de l’administration remplis automatiquement (tranches d’âge…)",
+  ];
+  return (
+    <section id="ma-cantine-scolaire" aria-labelledby="titre-cantine" className="px-4 pb-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-emerald-600/30 bg-gradient-to-br from-emerald-600/10 via-background to-emerald-600/5 p-6 sm:p-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-emerald-700 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">Nouveau · BETA 1</span>
+              <span className="text-xs font-medium text-muted-foreground">Disponible sur Windows et Android</span>
+            </div>
+            <h2 id="titre-cantine" className="mt-3 flex items-center gap-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white" aria-hidden="true">
+                <UtensilsCrossed className="h-5 w-5" />
+              </span>
+              Ma Cantine Scolaire
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Le logiciel de gestion de la cantine scolaire, par l’équipe de Gestion Scolaire Pro Plus.
+              Version BETA 1 : essayez-le et envoyez-nous vos remarques pour l’améliorer.
+            </p>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {points.map((p) => (
+                <li key={p} className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 md:w-64">
+            <Button size="lg" className="rounded-full bg-emerald-700 text-white hover:bg-emerald-800" onClick={() => navigate("/telecharger?logiciel=cantine")}>
+              <Download className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              Télécharger Ma Cantine
+            </Button>
+            <p className="flex items-center justify-center gap-3 text-xs text-muted-foreground">
+              <span className="flex items-center gap-1"><Monitor className="h-3.5 w-3.5" aria-hidden="true" /> Microsoft Store</span>
+              <span className="flex items-center gap-1"><Smartphone className="h-3.5 w-3.5" aria-hidden="true" /> APK Android</span>
+            </p>
           </div>
         </div>
       </div>
@@ -519,6 +572,7 @@ export function HomePage() {
   return (
     <main id="contenu">
       <Hero />
+      <CantineSpotlight />
       <Screenshots />
       <AndroidScreenshots />
       <StatsBand />

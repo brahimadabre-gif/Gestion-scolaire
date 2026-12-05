@@ -1,8 +1,8 @@
 "use client";
 
 // ── Page Télécharger — détection OS, version, installation ──
-import { useState, useSyncExternalStore } from "react";
-import { navigate } from "../router";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { navigate, useRoute } from "../router";
 import { useAuth } from "../auth-context";
 import { PageHero } from "../page-hero";
 import { Section, SectionHeading } from "../ui-bits";
@@ -100,6 +100,16 @@ export function DownloadPage() {
   const [selectedOs, setSelectedOs] = useState<OS | null>(null);
   const os: OS = selectedOs ?? detectedOs;
   const platform = os === "android" ? "android" : "windows";
+  // Lien « /telecharger?logiciel=cantine » (bandeau, accueil, pied de page) : aller au bloc Ma Cantine Scolaire
+  const { query } = useRoute();
+  const versCantine = query.logiciel === "cantine";
+  useEffect(() => {
+    if (!versCantine) return;
+    const t = window.setTimeout(() => {
+      document.getElementById("ma-cantine-scolaire")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 150);
+    return () => window.clearTimeout(t);
+  }, [versCantine, os]);
   const currentVersion = platform === "android" ? ANDROID_VERSION : WINDOWS_VERSION;
   const requirements = platform === "android"
     ? [
@@ -117,6 +127,23 @@ export function DownloadPage() {
     android: "Android",
     other: "votre système",
   };
+
+  // Configuration minimale de Gestion Scolaire Pro Plus
+  const configMinimale = (
+    <div className="mt-6 grid gap-4 border-t pt-6 text-left sm:grid-cols-3">
+      {requirements.map((c) => (
+        <div key={c.label} className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-orange-700 dark:text-orange-400">
+            <c.icon className="h-4.5 w-4.5" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{c.label}</p>
+            <p className="mt-0.5 text-sm">{c.value}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <main id="contenu">
@@ -206,24 +233,12 @@ export function DownloadPage() {
                         : "Choisissez Windows ou Android pour accéder au téléchargement"}
                   </p>
 
-                  {/* Configuration minimale de Gestion Scolaire Pro Plus, juste sous le fichier */}
-                  <div className="mt-6 grid gap-4 border-t pt-6 text-left sm:grid-cols-3">
-                    {requirements.map((c) => (
-                      <div key={c.label} className="flex items-start gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-orange-700 dark:text-orange-400">
-                          <c.icon className="h-4.5 w-4.5" aria-hidden="true" />
-                        </span>
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{c.label}</p>
-                          <p className="mt-0.5 text-sm">{c.value}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  {/* Android : configuration minimale juste sous le fichier ; Windows : sous Ma Cantine Scolaire */}
+                  {os !== "windows" && configMinimale}
 
                   {/* Juste après Gestion Scolaire Pro Plus : le logiciel de la cantine scolaire, en BETA 1 (Windows : Microsoft Store ; Android : APK) */}
                   {(os === "windows" || os === "android") && (
-                    <div id="ma-cantine-scolaire" className="mt-6 rounded-2xl border border-emerald-600/30 bg-emerald-600/5 p-5 text-left">
+                    <div id="ma-cantine-scolaire" className="mt-6 scroll-mt-24 rounded-2xl border border-emerald-600/30 bg-emerald-600/5 p-5 text-left">
                       <div className="flex items-start gap-3">
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white" aria-hidden="true">
                           <UtensilsCrossed className="h-5 w-5" />
@@ -259,6 +274,7 @@ export function DownloadPage() {
                       </p>
                     </div>
                   )}
+                  {os === "windows" && configMinimale}
                 </div>
               </div>
             </div>
