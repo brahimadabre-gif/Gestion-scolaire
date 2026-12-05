@@ -39,7 +39,7 @@ const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.34.apk";
 const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.34.apk";
 const ANDROID_VERSION = "2.3.34";
 const ANDROID_FILE_SIZE = "10 Mo";
-const WINDOWS_VERSION = "2.3.31";
+const WINDOWS_VERSION = "2.3.32";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
 
 // Chaque plateforme a sa propre version : la page n'affiche plus la version
@@ -47,6 +47,14 @@ const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-
 const CHANGELOG: Record<"windows" | "android", string> = {
   windows: [
     `## Version ${WINDOWS_VERSION} — Windows`,
+    "- **Carte scolaire** : cartes de toute la classe (photo, nom, matricule, QR code, code-barres), 6 modèles, impression A4 recto et verso côte à côte ou carte PVC recto-verso, et export PDF.",
+    "- **Certificats et fiche scolaire** : liste « Modèle » avec 5 nouveaux modèles aux couleurs de la République.",
+    "- **Bulletins** : 3 nouveaux modèles (A, C en couleur, E) en plus du Classique ; signature du directeur imprimée à la bonne taille ; une nouvelle signature remplace l'ancienne.",
+    "- **Photos des élèves** : vignettes dans Gestion des élèves et dans la liste des bulletins.",
+    "- **Synchronisation Wi-Fi** : notes, absences et photos échangées entre la direction et les enseignants dans les deux sens, plus rapidement.",
+    "- **Messages de Gestion Scolaire Pro Plus** : les annonces importantes s'affichent dans une fenêtre à l'ouverture du logiciel.",
+    "- **Rappel de paiement** et **licences** : compte à rebours avant l'échéance ; la vérification auprès du serveur fonctionne de nouveau.",
+    "- Reprend les nouveautés de la 2.3.31 :",
     "- **Barre du haut plus élégante** : thème, licences, contact et verrouillage regroupés dans une capsule orange qui s'ouvre au survol.",
     "- **Bouton « 🔒 Verrouiller »** : le logiciel se verrouille d'un clic, sans fermer la session.",
     "- **Mise à jour Microsoft Store** : la fenêtre affiche le bon numéro de la nouvelle version.",
