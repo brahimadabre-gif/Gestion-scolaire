@@ -19,8 +19,7 @@ import { TutorialPage } from "./pages/tutorial";
 import { GuidePage } from "./pages/guide";
 import { DocumentsPage } from "./pages/documents";
 import { VideosPage } from "./pages/videos";
-import { AnnouncementBar } from "./announcement-bar";
-import { OffreBar } from "./offre-bar";
+import { CantineBar } from "./cantine-bar";
 import { VisitTracker } from "./visit-tracker";
 import { FaqPage } from "./pages/faq";
 import { SupportPage } from "./pages/support";
@@ -150,13 +149,12 @@ function Shell() {
   return (
     <>
       <VisitTracker />
-      <AnnouncementBar />
       <SiteHeader />
       <div className="flex-1">
         <Routes />
       </div>
       <SiteFooter />
-      <OffreBar />
+      <CantineBar />
     </>
   );
 }
