@@ -202,6 +202,34 @@ export function DownloadPage() {
                         ? "Version Windows officielle · Microsoft Store"
                         : "Choisissez Windows ou Android pour accéder au téléchargement"}
                   </p>
+
+                  {/* Juste après Gestion Scolaire Pro Plus (Windows) : le logiciel de la cantine scolaire, en BETA 1 */}
+                  {os === "windows" && (
+                    <div id="ma-cantine-scolaire" className="mt-6 rounded-2xl border border-emerald-600/30 bg-emerald-600/5 p-5 text-left">
+                      <div className="flex items-start gap-3">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white" aria-hidden="true">
+                          <UtensilsCrossed className="h-5 w-5" />
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="flex flex-wrap items-center gap-2 text-base font-bold">
+                            Ma Cantine Scolaire
+                            <span className="rounded-full bg-emerald-700 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">BETA 1</span>
+                          </h3>
+                          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                            Le logiciel de gestion de la cantine scolaire : rationnaires du jour, CFC, vivres et stock,
+                            registres et documents de l&apos;administration. Version BETA 1 : vos remarques nous aident à l&apos;améliorer.
+                          </p>
+                        </div>
+                      </div>
+                      <Button asChild size="lg" className="mt-4 h-auto min-h-12 w-full whitespace-normal rounded-full bg-emerald-700 px-5 py-3 text-center text-[15px] leading-snug hover:bg-emerald-800 sm:text-base">
+                        <a href={CANTINE_STORE_URL} target="_blank" rel="noopener noreferrer">
+                          <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
+                          <span>Télécharger Ma Cantine Scolaire <span className="whitespace-nowrap">(BETA 1)</span></span>
+                        </a>
+                      </Button>
+                      <p className="mt-3 text-center text-xs text-muted-foreground">Ma Cantine Scolaire BETA 1 · Microsoft Store · Windows 10 64 bits ou supérieur</p>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -260,36 +288,6 @@ export function DownloadPage() {
               <DeveloperContact compact />
             </div>
           </div>
-      </Section>
-
-      {/* Ma Cantine Scolaire — disponible sur Microsoft Store */}
-      <Section className="pt-0" id="ma-cantine-scolaire">
-        <div className="mx-auto max-w-4xl">
-          <div className="flex flex-col items-center gap-6 rounded-3xl border bg-card p-8 text-center shadow-lg sm:flex-row sm:p-10 sm:text-left">
-            <div
-              className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white shadow-xl shadow-emerald-600/25"
-              aria-hidden="true"
-            >
-              <UtensilsCrossed className="h-10 w-10" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Nouveau · Windows</p>
-              <h2 className="mt-1 text-2xl font-bold">Ma Cantine Scolaire</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Le logiciel de gestion de la cantine scolaire : rationnaires du jour, encaissement de la CFC,
-                vivres et stock, registres et documents de l&apos;administration remplis automatiquement.
-                Fonctionne sans Internet.
-              </p>
-              <p className="mt-2 text-xs text-muted-foreground">Windows 10 64 bits ou supérieur · installation et mises à jour par Microsoft Store</p>
-            </div>
-            <Button asChild size="lg" className="h-auto min-h-12 w-full shrink-0 whitespace-normal rounded-full bg-emerald-700 px-6 py-3 text-center text-[15px] leading-snug hover:bg-emerald-800 sm:w-auto sm:text-base">
-              <a href={CANTINE_STORE_URL} target="_blank" rel="noopener noreferrer">
-                <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
-                <span>Télécharger depuis <span className="whitespace-nowrap">Microsoft Store</span></span>
-              </a>
-            </Button>
-          </div>
-        </div>
       </Section>
 
       {/* Journal des modifications */}
