@@ -35,9 +35,9 @@ function getClientOs(): OS {
 const subscribeNoop = () => () => {};
 const getServerOs = () => "other" as OS;
 
-const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.34.apk";
-const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.34.apk";
-const ANDROID_VERSION = "2.3.34";
+const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.35.apk";
+const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.35.apk";
+const ANDROID_VERSION = "2.3.35";
 const ANDROID_FILE_SIZE = "10 Mo";
 const WINDOWS_VERSION = "2.3.32";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
@@ -72,6 +72,7 @@ const CHANGELOG: Record<"windows" | "android", string> = {
   ].join("\n"),
   android: [
     `## Version ${ANDROID_VERSION} — Android`,
+    "- **Comptes en ligne** : un compte créé dans GSPP (directeur, adjoint, enseignant) se reconnecte sur un autre téléphone ou PC avec le même identifiant et le même mot de passe, sans recréer de compte ; l'e-mail et le mot de passe du site ouvrent aussi l'application.",
     "- **Carte scolaire** : cartes de toute la classe (photo, nom, matricule, QR code, code-barres), 6 modèles, impression A4 recto et verso côte à côte ou carte PVC, et export PDF.",
     "- **Certificats et fiche scolaire** : liste « Modèle » avec 5 nouveaux modèles aux couleurs de la République.",
     "- **Bulletins** : 3 nouveaux modèles (A, C en couleur, E) ; sur téléphone le bulletin s'affiche en entier, avec un bouton « Taille réelle » pour lire les détails.",

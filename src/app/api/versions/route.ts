@@ -2,20 +2,20 @@ import { db } from "@/lib/db";
 import { ok, handle, withPublicLicenseCors } from "@/lib/api-helpers";
 
 const currentRelease = {
-  id: "release-2.3.34",
-  version: "2.3.34",
+  id: "release-2.3.35",
+  version: "2.3.35",
   channel: "stable",
-  releaseDate: new Date("2026-11-25T00:00:00.000Z"),
+  releaseDate: new Date("2026-12-05T00:00:00.000Z"),
   fileSizeMb: 10.1,
   minOs: "Android 5.1 ou supérieur, téléphone ou tablette",
   installerName: "APK Android",
-  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.34.apk",
-  changelog: "## Version 2.3.34 (Android)\n- Carte scolaire : cartes de toute la classe avec photo, QR code et code-barres, 6 modèles, impression A4 ou carte PVC.\n- Certificats et fiche scolaire : 5 nouveaux modèles aux couleurs de la République.\n- Bulletins : 3 nouveaux modèles (A, C en couleur, E), bulletin affiché en entier sur téléphone, signatures à la bonne taille.\n- Photos des élèves dans Gestion des élèves et la liste des bulletins.\n- Synchronisation Wi-Fi avec la direction dans les deux sens, plus rapide.\n- Reprend toutes les nouveautés de la 2.3.33.",
-  md5: "0621d9814beec50b28caa42c0fa781d9",
+  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.35.apk",
+  changelog: "## Version 2.3.35 (Android)\n- Comptes en ligne : un compte créé dans GSPP (directeur, adjoint, enseignant) se reconnecte sur un autre téléphone ou PC avec le même identifiant et le même mot de passe, sans recréer de compte.\n- Compte du site : l'e-mail et le mot de passe de gestionscolaire.pro ouvrent aussi l'application.\n- Paramètres : nouvelle carte « Comptes en ligne » (code de l'école, synchronisation).\n- Reprend toutes les nouveautés de la 2.3.34.",
+  md5: "a49a0aceb3d48cf9f7ec901836c8d917",
   downloads: 0,
   active: true,
-  createdAt: new Date("2026-11-25T00:00:00.000Z"),
-  updatedAt: new Date("2026-11-25T00:00:00.000Z"),
+  createdAt: new Date("2026-12-05T00:00:00.000Z"),
+  updatedAt: new Date("2026-12-05T00:00:00.000Z"),
 };
 
 // Cantine Pro : dernière version publiée par plateforme. À mettre à jour à chaque nouveau setup ou APK
