@@ -12,7 +12,7 @@ import { DeveloperContact } from "../developer-contact";
 import ReactMarkdown from "react-markdown";
 import {
   LogIn, Monitor, Smartphone, Download as DownloadIcon,
-  HardDrive, Cpu, MemoryStick, ShieldCheck, PackageCheck, LifeBuoy, Info,
+  HardDrive, Cpu, MemoryStick, ShieldCheck, PackageCheck, LifeBuoy, Info, UtensilsCrossed,
 } from "lucide-react";
 
 type OS = "windows" | "android" | "other";
@@ -41,6 +41,8 @@ const ANDROID_VERSION = "2.3.34";
 const ANDROID_FILE_SIZE = "10 Mo";
 const WINDOWS_VERSION = "2.3.32";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
+// Ma Cantine Scolaire (logiciel de gestion de la cantine) : fiche Microsoft Store officielle
+const CANTINE_STORE_URL = "https://apps.microsoft.com/detail/9PL8DLSPD4J9?hl=fr-FR&gl=CI";
 
 // Chaque plateforme a sa propre version : la page n'affiche plus la version
 // Windows avec le fichier Android (ou l'inverse).
@@ -258,6 +260,36 @@ export function DownloadPage() {
               <DeveloperContact compact />
             </div>
           </div>
+      </Section>
+
+      {/* Ma Cantine Scolaire — disponible sur Microsoft Store */}
+      <Section className="pt-0" id="ma-cantine-scolaire">
+        <div className="mx-auto max-w-4xl">
+          <div className="flex flex-col items-center gap-6 rounded-3xl border bg-card p-8 text-center shadow-lg sm:flex-row sm:p-10 sm:text-left">
+            <div
+              className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white shadow-xl shadow-emerald-600/25"
+              aria-hidden="true"
+            >
+              <UtensilsCrossed className="h-10 w-10" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Nouveau · Windows</p>
+              <h2 className="mt-1 text-2xl font-bold">Ma Cantine Scolaire</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Le logiciel de gestion de la cantine scolaire : rationnaires du jour, encaissement de la CFC,
+                vivres et stock, registres et documents de l&apos;administration remplis automatiquement.
+                Fonctionne sans Internet.
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground">Windows 10 64 bits ou supérieur · installation et mises à jour par Microsoft Store</p>
+            </div>
+            <Button asChild size="lg" className="h-auto min-h-12 w-full shrink-0 whitespace-normal rounded-full bg-emerald-700 px-6 py-3 text-center text-[15px] leading-snug hover:bg-emerald-800 sm:w-auto sm:text-base">
+              <a href={CANTINE_STORE_URL} target="_blank" rel="noopener noreferrer">
+                <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
+                <span>Télécharger depuis <span className="whitespace-nowrap">Microsoft Store</span></span>
+              </a>
+            </Button>
+          </div>
+        </div>
       </Section>
 
       {/* Journal des modifications */}
