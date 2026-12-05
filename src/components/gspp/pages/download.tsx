@@ -43,6 +43,9 @@ const WINDOWS_VERSION = "2.3.32";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
 // Ma Cantine Scolaire (logiciel de gestion de la cantine) : fiche Microsoft Store officielle
 const CANTINE_STORE_URL = "https://apps.microsoft.com/detail/9PL8DLSPD4J9?hl=fr-FR&gl=CI";
+const CANTINE_ANDROID_URL = "/downloads/Ma-Cantine-Scolaire-1.0.12-BETA1.apk";
+const CANTINE_ANDROID_NAME = "Ma-Cantine-Scolaire-1.0.12-BETA1.apk";
+const CANTINE_ANDROID_SIZE = "19 Mo";
 
 // Chaque plateforme a sa propre version : la page n'affiche plus la version
 // Windows avec le fichier Android (ou l'inverse).
@@ -203,8 +206,23 @@ export function DownloadPage() {
                         : "Choisissez Windows ou Android pour accéder au téléchargement"}
                   </p>
 
-                  {/* Juste après Gestion Scolaire Pro Plus (Windows) : le logiciel de la cantine scolaire, en BETA 1 */}
-                  {os === "windows" && (
+                  {/* Configuration minimale de Gestion Scolaire Pro Plus, juste sous le fichier */}
+                  <div className="mt-6 grid gap-4 border-t pt-6 text-left sm:grid-cols-3">
+                    {requirements.map((c) => (
+                      <div key={c.label} className="flex items-start gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-orange-700 dark:text-orange-400">
+                          <c.icon className="h-4.5 w-4.5" aria-hidden="true" />
+                        </span>
+                        <div>
+                          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{c.label}</p>
+                          <p className="mt-0.5 text-sm">{c.value}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Juste après Gestion Scolaire Pro Plus : le logiciel de la cantine scolaire, en BETA 1 (Windows : Microsoft Store ; Android : APK) */}
+                  {(os === "windows" || os === "android") && (
                     <div id="ma-cantine-scolaire" className="mt-6 rounded-2xl border border-emerald-600/30 bg-emerald-600/5 p-5 text-left">
                       <div className="flex items-start gap-3">
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white" aria-hidden="true">
@@ -222,30 +240,26 @@ export function DownloadPage() {
                         </div>
                       </div>
                       <Button asChild size="lg" className="mt-4 h-auto min-h-12 w-full whitespace-normal rounded-full bg-emerald-700 px-5 py-3 text-center text-[15px] leading-snug hover:bg-emerald-800 sm:text-base">
-                        <a href={CANTINE_STORE_URL} target="_blank" rel="noopener noreferrer">
-                          <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
-                          <span>Télécharger Ma Cantine Scolaire <span className="whitespace-nowrap">(BETA 1)</span></span>
-                        </a>
+                        {os === "android" ? (
+                          <a href={CANTINE_ANDROID_URL} download={CANTINE_ANDROID_NAME}>
+                            <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
+                            <span>Télécharger Ma Cantine Scolaire pour Android <span className="whitespace-nowrap">(BETA 1 · {CANTINE_ANDROID_SIZE})</span></span>
+                          </a>
+                        ) : (
+                          <a href={CANTINE_STORE_URL} target="_blank" rel="noopener noreferrer">
+                            <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
+                            <span>Télécharger Ma Cantine Scolaire <span className="whitespace-nowrap">(BETA 1)</span></span>
+                          </a>
+                        )}
                       </Button>
-                      <p className="mt-3 text-center text-xs text-muted-foreground">Ma Cantine Scolaire BETA 1 · Microsoft Store · Windows 10 64 bits ou supérieur</p>
+                      <p className="mt-3 break-words text-center text-xs text-muted-foreground">
+                        {os === "android"
+                          ? `Ma Cantine Scolaire BETA 1 · Fichier : ${CANTINE_ANDROID_NAME} · Android 7.0 ou supérieur`
+                          : "Ma Cantine Scolaire BETA 1 · Microsoft Store · Windows 10 64 bits ou supérieur"}
+                      </p>
                     </div>
                   )}
                 </div>
-              </div>
-
-              {/* Configuration minimale */}
-              <div className="mt-8 grid gap-4 border-t pt-8 sm:grid-cols-3">
-                {requirements.map((c) => (
-                  <div key={c.label} className="flex items-start gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-orange-700 dark:text-orange-400">
-                      <c.icon className="h-4.5 w-4.5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{c.label}</p>
-                      <p className="mt-0.5 text-sm">{c.value}</p>
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
 
