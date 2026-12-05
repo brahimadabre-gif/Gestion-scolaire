@@ -1,0 +1,65 @@
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { fail, getClientIp, handle, logAction, ok, rateLimit, withPublicLicenseCors } from "@/lib/api-helpers";
+import { detectDevicePlatform } from "@/lib/license-platform";
+import {
+  compteSchema, enregistrerCompte, estAdmin, normaliserIdentifiant, nouveauCodeEcole,
+  relierAppareil, roleAccepte, verifierEmpreinte, comptesVisibles,
+} from "@/lib/gspp-comptes";
+
+// POST /api/gspp/comptes/inscrire — met l'école et ses comptes en ligne (première fois).
+// Appelé par le PC du directeur. Corps :
+// { ecole: { nom, ville? }, comptes: [comptes du logiciel], admin: { username, password } }
+// Le mot de passe de l'administrateur prouve qu'il est bien le titulaire du compte
+// (vérifié contre l'empreinte envoyée) ; il n'est pas stocké.
+// Réponse : { codeEcole, jeton, comptes }.
+const corpsSchema = z.object({
+  ecole: z.object({ nom: z.string().trim().min(2).max(160), ville: z.string().trim().max(120).nullish() }),
+  comptes: z.array(compteSchema).min(1).max(300),
+  admin: z.object({ username: z.string().trim().min(1).max(80), password: z.string().min(1).max(200) }),
+});
+
+export async function POST(req: Request) {
+  return withPublicLicenseCors(await handle(async () => {
+    const client = req.headers.get("x-gspp-client");
+    if (client !== "desktop" && client !== "android") return fail("Client inconnu.", 401);
+    const ip = getClientIp(req);
+    const rl = rateLimit(`gsppinscr:${ip}`, 10, 60 * 60 * 1000);
+    if (!rl.allowed) return fail("Trop de demandes. Réessayez plus tard.", 429);
+
+    const corps = corpsSchema.parse(await req.json().catch(() => ({})));
+    const comptes = corps.comptes.filter((c) => roleAccepte(c.role));
+    const idAdmin = normaliserIdentifiant(corps.admin.username);
+    const admin = comptes.find((c) => normaliserIdentifiant(c.username) === idAdmin);
+    if (!admin || !estAdmin(admin.role) || admin.active === false) return fail("Seul un compte administrateur peut inscrire l'école.", 403);
+    if (!(await verifierEmpreinte(corps.admin.password, admin.passwordHash))) return fail("Mot de passe incorrect.", 401);
+
+    // Identifiants en double dans l'envoi : refusés tout de suite.
+    const vus = new Set<string>();
+    for (const c of comptes) {
+      const u = normaliserIdentifiant(c.username);
+      if (vus.has(u)) return fail(`Identifiant en double : ${c.username}`, 409);
+      vus.add(u);
+    }
+
+    let code = nouveauCodeEcole(corps.ecole.nom);
+    for (let i = 0; i < 5 && (await db.gsppEcole.findUnique({ where: { code } })); i++) code = nouveauCodeEcole(corps.ecole.nom);
+    const ecole = await db.gsppEcole.create({ data: { code, nom: corps.ecole.nom, ville: corps.ecole.ville || null } });
+
+    let compteAdmin: Awaited<ReturnType<typeof enregistrerCompte>>["compte"] | null = null;
+    for (const c of comptes) {
+      const r = await enregistrerCompte(ecole.id, c);
+      if (c.id === admin.id) compteAdmin = r.compte;
+    }
+    if (!compteAdmin) return fail("Inscription impossible.", 500);
+
+    const plateforme = detectDevicePlatform({ userAgent: req.headers.get("user-agent"), clientHeader: client, bodyPlatform: undefined }) ?? "PC";
+    const jeton = await relierAppareil(compteAdmin, plateforme);
+    await logAction("GSPP_ECOLE_INSCRITE", null, `${ecole.code}:${comptes.length} comptes`, ip);
+    return ok({ codeEcole: ecole.code, nomEcole: ecole.nom, jeton, comptes: await comptesVisibles(compteAdmin) });
+  }));
+}
+
+export function OPTIONS() {
+  return withPublicLicenseCors(new Response(null, { status: 204 }));
+}

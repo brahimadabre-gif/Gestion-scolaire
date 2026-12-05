@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { suivreMotDePasseSite } from "@/lib/gspp-comptes";
 import { ok, fail, handle, rateLimit, getClientIp, logAction, assertSameOrigin } from "@/lib/api-helpers";
 import { resetPasswordSchema } from "@/lib/validations";
 import { hashToken, hashPassword } from "@/lib/auth";
@@ -27,6 +28,8 @@ export async function POST(req: Request) {
       data: { usedAt: new Date() },
     });
 
+    // Les applis (GSPP) reliées à ce compte du site gardent le même mot de passe.
+    await suivreMotDePasseSite(record.userId, data.password).catch((e) => console.error("[GSPP comptes]", e));
     await logAction("PASSWORD_RESET", record.userId, "Mot de passe réinitialisé", ip);
     return ok({ message: "Votre mot de passe a été modifié avec succès. Vous pouvez maintenant vous connecter." });
   });

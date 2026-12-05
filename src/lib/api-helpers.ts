@@ -19,7 +19,7 @@ export function withPublicLicenseCors(response: Response): Response {
   const headers = new Headers(response.headers);
   headers.set("Access-Control-Allow-Origin", "*");
   headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
-  headers.set("Access-Control-Allow-Headers", "Content-Type, x-gspp-client, x-api-key");
+  headers.set("Access-Control-Allow-Headers", "Content-Type, x-gspp-client, x-api-key, x-gspp-jeton");
   headers.set("Access-Control-Max-Age", "86400");
   return new Response(response.body, {
     status: response.status,

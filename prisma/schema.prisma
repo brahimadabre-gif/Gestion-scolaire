@@ -57,24 +57,24 @@ model PasswordResetToken {
 
 // Formules configurables depuis l'interface d'administration
 model SubscriptionPlan {
-  id            String         @id @default(cuid())
-  slug          String         @unique // essentiel | professionnel | etablissement
-  name          String
-  description   String
-  monthlyPrice  Float          @default(0) // Prix mensuel (FCFA)
-  annualPrice   Float          @default(0) // Prix annuel (FCFA) — économies affichées automatiquement
-  maxUsers      Int            @default(1) // Nombre d'utilisateurs
-  maxSchools    Int            @default(1) // Nombre d'établissements
-  maxStudents   Int            @default(200) // Limite d'élèves
-  features      String         @default("[]") // JSON array des fonctionnalités incluses
-  platform      String         @default("PC") // PC | ANDROID — plateforme des licences émises pour cette formule
-  durationMonths Int           @default(12) // Durée d'accès achetée (le prix affiché est annualPrice pour cette durée)
-  highlighted   Boolean        @default(false) // Formule mise en avant
-  active        Boolean        @default(true)
-  sortOrder     Int            @default(0)
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-  subscriptions Subscription[]
+  id             String         @id @default(cuid())
+  slug           String         @unique // essentiel | professionnel | etablissement
+  name           String
+  description    String
+  monthlyPrice   Float          @default(0) // Prix mensuel (FCFA)
+  annualPrice    Float          @default(0) // Prix annuel (FCFA) — économies affichées automatiquement
+  maxUsers       Int            @default(1) // Nombre d'utilisateurs
+  maxSchools     Int            @default(1) // Nombre d'établissements
+  maxStudents    Int            @default(200) // Limite d'élèves
+  features       String         @default("[]") // JSON array des fonctionnalités incluses
+  platform       String         @default("PC") // PC | ANDROID — plateforme des licences émises pour cette formule
+  durationMonths Int            @default(12) // Durée d'accès achetée (le prix affiché est annualPrice pour cette durée)
+  highlighted    Boolean        @default(false) // Formule mise en avant
+  active         Boolean        @default(true)
+  sortOrder      Int            @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  subscriptions  Subscription[]
 }
 
 model Subscription {
@@ -167,9 +167,9 @@ model LicenseKey {
   // (GSPC- / GSAN-). null = ancienne clé GSPP- : rattachée à la plateforme de
   // l'appareil au premier contact (voir prisma/backfill-license-platform.ts).
   platform          String?
-  validityMonths    Int?          // défini pour les codes à durée différée créés par l'administration
+  validityMonths    Int? // défini pour les codes à durée différée créés par l'administration
   activatedAt       DateTime?
-  expiresAt         DateTime?     // fixé à la première activation pour les licences directes
+  expiresAt         DateTime? // fixé à la première activation pour les licences directes
   lastCheckAt       DateTime?
   deviceFingerprint String?
   maxDevices        Int           @default(1)
@@ -402,4 +402,75 @@ model SoftwareMessageView {
   readAt      DateTime?
 
   @@unique([messageId, viewer])
+}
+
+// ─────────────────────────────────────────────────────────────
+// COMPTES GSPP EN LIGNE (05/12/2026)
+// Les comptes créés dans le logiciel (directeur, adjoints, enseignants) sont
+// gardés ici pour se reconnecter sur un autre PC sans recréer de compte.
+// Le mot de passe n'est jamais envoyé ni stocké en clair : seule l'empreinte
+// PBKDF2 du logiciel (sel + empreinte, 210 000 tours) est gardée.
+// ─────────────────────────────────────────────────────────────
+
+model GsppEcole {
+  id             String   @id @default(cuid())
+  code           String   @unique // ex. « ANONO-7K3P », donné au directeur
+  nom            String
+  ville          String?
+  // Compte du site (gestionscolaire.pro) propriétaire de l'école, s'il y en a un.
+  proprietaireId String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  comptes   GsppCompte[]
+  appareils GsppAppareil[]
+
+  @@index([proprietaireId])
+}
+
+model GsppCompte {
+  id            String    @id @default(cuid())
+  ecoleId       String
+  ecole         GsppEcole @relation(fields: [ecoleId], references: [id], onDelete: Cascade)
+  localId       String // identifiant du compte dans le logiciel
+  username      String // en minuscules
+  displayName   String
+  role          String // primaryAdmin | directeur | enseignant
+  assignedClass String?
+  isPrimary     Boolean   @default(false)
+  active        Boolean   @default(true)
+  passwordHash  Json // { salt, hash, iterations } du logiciel
+  // Compte du site relié : on se connecte aux applis avec l'e-mail et le mot de passe du site.
+  siteUserId    String?
+  extra         Json? // autres réglages simples du compte
+  modifieLe     DateTime // date de la dernière modification dans le logiciel
+  supprimeLe    DateTime?
+  echecs        Int       @default(0)
+  bloqueJusqua  DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  appareils GsppAppareil[]
+
+  @@unique([ecoleId, localId])
+  @@unique([ecoleId, username])
+  @@index([username])
+  @@index([siteUserId])
+}
+
+// Un PC (ou téléphone) relié à un compte : il reçoit un jeton secret
+// (seule son empreinte SHA-256 est gardée ici).
+model GsppAppareil {
+  id         String     @id @default(cuid())
+  ecoleId    String
+  ecole      GsppEcole  @relation(fields: [ecoleId], references: [id], onDelete: Cascade)
+  compteId   String
+  compte     GsppCompte @relation(fields: [compteId], references: [id], onDelete: Cascade)
+  jetonHash  String     @unique
+  plateforme String?
+  createdAt  DateTime   @default(now())
+  vuLe       DateTime   @default(now())
+  revoqueLe  DateTime?
+
+  @@index([compteId])
 }
