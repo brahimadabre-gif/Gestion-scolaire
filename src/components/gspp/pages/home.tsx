@@ -1,66 +1,80 @@
 "use client";
 
 // ── Page d'accueil — Gestion Scolaire Pro Plus ───────────────
-import { useState } from "react";
-import Image from "next/image";
 import { useQuery } from "@tanstack/react-query";
 import { api, Article, FaqItem, Plan, Testimonial } from "../api";
 import { Link, navigate } from "../router";
 import { estPlanEssai, dureePlan, plateformePlan, LIEN_ESSAI } from "../essai";
 import { Section, SectionHeading, Stars, InitialsAvatar, Spinner } from "../ui-bits";
+import { DemoWifi, ParcoursAnnee, AtoutsWifi, GalerieEcrans } from "../vitrine";
 import { formatDate, formatFcfa } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import {
-  Users, BookOpen, GraduationCap, FileText, Building2,
-  ShieldCheck, Sparkles, Download, CheckCircle2, Monitor,
-  Cloud, UserPlus, KeyRound, Zap, ClipboardList, Layers,
-  UtensilsCrossed, Smartphone,
+  GraduationCap, Building2, ShieldCheck, Download, CheckCircle2,
+  Monitor, Cloud, UserPlus, KeyRound, UtensilsCrossed, Smartphone,
 } from "lucide-react";
 
-// ── Hero ─────────────────────────────────────────────────────
+// ── Hero : texte à gauche, démo Wi-Fi en direct à droite (maquette P2) ──
+const HERO_STATS = [
+  // Chiffres vérifiables (caractéristiques du logiciel), pas d'estimations.
+  { value: "CP1 → CM2", label: "6 niveaux" },
+  { value: "100 %", label: "hors connexion" },
+  { value: "24 h", label: "réponse du support" },
+  { value: "30 j", label: "d’essai sans clé" },
+];
+
 function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="gspp-hero-glow absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:px-8 lg:pb-24 lg:pt-24">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center">
-            <Badge variant="outline" className="animate-fade-up mb-5 gap-1.5 rounded-full border-orange-600/30 bg-orange-600/5 px-3 py-1.5 text-xs font-semibold text-orange-700 dark:text-orange-400">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Pour les écoles primaires · CP1 à CM2
-            </Badge>
-            <h1 className="animate-fade-up-delay-1 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
-              Toute la gestion de l’école, <span className="gspp-gradient-text">plus simplement.</span>
-            </h1>
-            <p className="animate-fade-up-delay-2 mx-auto mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Élèves, classes, appels, notes et bulletins : rassemblez les tâches scolaires dans une
-              seule application, sur ordinateur Windows ou Android.
-            </p>
-            <div className="animate-fade-up-delay-3 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button size="lg" className="w-full rounded-full text-base shadow-lg shadow-orange-600/20 sm:w-auto" onClick={() => navigate("/inscription")}>
-                Créer un compte
-                <UserPlus className="ml-1.5 h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button size="lg" variant="outline" className="w-full rounded-full text-base sm:w-auto" onClick={() => navigate("/telecharger")}>
-                <Download className="mr-1.5 h-4 w-4" aria-hidden="true" />
-                Télécharger le logiciel
-              </Button>
-            </div>
-            <ul className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground">
-              <li className="flex items-center gap-1.5">
-                <Monitor className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" aria-hidden="true" /> Windows 10/11 et Android
-              </li>
-              <li className="flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" aria-hidden="true" /> Vos données restent chez vous
-              </li>
-              <li className="flex items-center gap-1.5">
-                <Cloud className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" aria-hidden="true" /> Fonctionne hors connexion
-              </li>
-            </ul>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:pb-24 lg:pt-20">
+        <div>
+          <Badge variant="outline" className="animate-fade-up mb-5 gap-1.5 rounded-full border-orange-600/30 bg-orange-600/5 px-3 py-1.5 text-xs font-semibold text-orange-700 dark:text-orange-400">
+            Pour les écoles primaires · CP1 à CM2
+          </Badge>
+          <h1 className="animate-fade-up-delay-1 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+            Toute la gestion de l’école, <span className="gspp-gradient-text">plus simplement.</span>
+          </h1>
+          <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            L’enseignant fait l’appel et saisit ses notes sur son téléphone. L’ordinateur de la direction
+            se met à jour par Wi-Fi, même sans Internet. Sur Windows et Android.
+          </p>
+          <div className="animate-fade-up-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button size="lg" className="w-full rounded-full text-base shadow-lg shadow-orange-600/20 sm:w-auto" onClick={() => navigate("/inscription")}>
+              Créer un compte
+              <UserPlus className="ml-1.5 h-4 w-4" aria-hidden="true" />
+            </Button>
+            <Button size="lg" variant="outline" className="w-full rounded-full text-base sm:w-auto" onClick={() => navigate("/telecharger")}>
+              <Download className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              Télécharger le logiciel
+            </Button>
           </div>
+          <dl className="animate-fade-up-delay-3 mt-10 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+            {HERO_STATS.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="whitespace-nowrap text-2xl font-extrabold tracking-tight">{s.value}</dd>
+                <dd className="text-sm text-muted-foreground">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground">
+            <li className="flex items-center gap-1.5">
+              <Monitor className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" aria-hidden="true" /> Windows 10/11 et Android
+            </li>
+            <li className="flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" aria-hidden="true" /> Vos données restent chez vous
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Cloud className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" aria-hidden="true" /> Fonctionne hors connexion
+            </li>
+          </ul>
+        </div>
+        <div className="animate-fade-up-delay-2">
+          <p className="vt-direct"><i aria-hidden="true" />Démonstration en direct : touchez un bouton</p>
+          <DemoWifi auto={4200} />
         </div>
       </div>
     </section>
@@ -119,62 +133,6 @@ function CantineSpotlight() {
   );
 }
 
-// ── Statistiques ─────────────────────────────────────────────
-function StatsBand() {
-  const stats = [
-      // Chiffres vérifiables (caractéristiques du logiciel), pas d'estimations.
-      { value: "CP1 → CM2", label: "les 6 niveaux du primaire" },
-      { value: "100 %", label: "utilisable hors connexion" },
-      { value: "2", label: "plateformes : Windows et Android" },
-      { value: "24 h", label: "réponse du support (jours ouvrés)" },
-  ];
-  return (
-    <section className="border-y bg-secondary/40">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 px-4 py-10 sm:px-6 md:grid-cols-4 lg:px-8">
-        {stats.map((s) => (
-          <div key={s.label} className="text-center">
-            <p className="text-3xl font-extrabold tracking-tight text-orange-700 dark:text-orange-400 sm:text-4xl">{s.value}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-// ── Présentation : avantages principaux ──────────────────────
-const ADVANTAGES = [
-  { icon: Users, title: "Gestion des élèves", text: "Fiches complètes, photos, tuteurs, historique : chaque élève est centralisé et consultable en deux clics." },
-  { icon: Layers, title: "Gestion des classes", text: "Créez vos classes de CP1 à CM2, organisez les groupes parallèles et suivez les effectifs." },
-  { icon: ClipboardList, title: "Appel et assiduité", text: "Suivez les présences et absences de vos élèves, classe par classe." },
-  { icon: BookOpen, title: "Notes et moyennes", text: "Saisissez les notes et laissez le logiciel calculer les moyennes et les classements." },
-  { icon: FileText, title: "Bulletins et documents", text: "Préparez des bulletins, certificats et listes prêts à imprimer ou à exporter." },
-  { icon: Zap, title: "Travail hors connexion", text: "Continuez à gérer votre école même lorsque la connexion Internet est indisponible." },
-];
-
-function Advantages() {
-  return (
-    <Section id="presentation">
-      <SectionHeading
-        eyebrow="Présentation du logiciel"
-        title="Les outils essentiels de votre école, réunis au même endroit"
-        description="De la gestion des élèves à l’impression des bulletins, retrouvez les fonctions du quotidien dans une interface claire."
-      />
-      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {ADVANTAGES.map((a) => (
-          <article key={a.title} className="card-hover rounded-2xl border bg-card p-6">
-            <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-orange-600/10 text-orange-700 dark:text-orange-400">
-              <a.icon className="h-5.5 w-5.5" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-semibold">{a.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.text}</p>
-          </article>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
 // ── Les personnes qui utilisent le logiciel ─────────────────
 function SchoolRoles() {
   return (
@@ -203,93 +161,6 @@ function SchoolRoles() {
             <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 text-orange-600" aria-hidden="true" />Consulter les résultats et rapports de l’établissement.</li>
           </ul>
         </article>
-      </div>
-    </Section>
-  );
-}
-
-// ── Captures d'écran (onglets) ───────────────────────────────
-const PRESENTATION_IMAGES = [
-  { label: "Accueil", src: "/presentation/presentation-pc-1.png", alt: "Écran d'accueil de Gestion Scolaire Pro Plus" },
-  { label: "Tableau de bord", src: "/presentation/presentation-pc-2.png", alt: "Tableau de bord de Gestion Scolaire Pro Plus" },
-  { label: "Registre d'appel", src: "/presentation/presentation-pc-3.png", alt: "Registre d'appel de Gestion Scolaire Pro Plus" },
-  { label: "Gestion des matières", src: "/presentation/presentation-pc-4.png", alt: "Gestion des matières de Gestion Scolaire Pro Plus" },
-  { label: "Bulletin scolaire", src: "/presentation/presentation-pc-5.png", alt: "Bulletin scolaire de Gestion Scolaire Pro Plus" },
-] as const;
-
-// La démo « essayer sans rien installer » a été retirée du site (18/11/2026) :
-// seules les captures d'écran sont montrées. Les fichiers de ../demo/ sont conservés.
-function Screenshots() {
-  const [selectedImage, setSelectedImage] = useState(0);
-  const image = PRESENTATION_IMAGES[selectedImage];
-  return (
-    <Section id="apercu">
-      <SectionHeading
-        eyebrow="Aperçu du logiciel"
-        title="Découvrez l'interface sur ordinateur"
-        description="Quelques écrans de Gestion Scolaire Pro Plus sur Windows. Pour l'essayer vraiment, téléchargez-le : 30 jours d'essai gratuit, sans clé."
-      />
-      <Tabs value={String(selectedImage)} onValueChange={(v) => setSelectedImage(Number(v))} className="mt-10">
-        <TabsList className="mx-auto flex flex-wrap justify-center gap-1 rounded-full p-1.5 h-auto">
-          {PRESENTATION_IMAGES.map((item, index) => (
-            <TabsTrigger key={item.src} value={String(index)} className="rounded-full px-4 py-2">
-              {item.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-      <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-2xl border bg-card shadow-xl">
-        <Image
-          key={image.src}
-          src={image.src}
-          alt={image.alt}
-          width={1536}
-          height={1024}
-          className="h-auto w-full object-contain"
-          priority={selectedImage === 0}
-        />
-      </div>
-    </Section>
-  );
-}
-
-const ANDROID_PRESENTATION_IMAGES = [
-  { label: "Accueil Android", src: "/presentation/presentation-android-1.png", alt: "Écran d'accueil de Gestion Scolaire Pro Plus sur Android" },
-  { label: "Tableau de bord", src: "/presentation/presentation-android-2.png", alt: "Tableau de bord de Gestion Scolaire Pro Plus sur Android" },
-  { label: "Menu principal", src: "/presentation/presentation-android-3.png", alt: "Menu principal de Gestion Scolaire Pro Plus sur Android" },
-  { label: "Bulletin scolaire", src: "/presentation/presentation-android-4.png", alt: "Bulletin scolaire de Gestion Scolaire Pro Plus sur Android" },
-] as const;
-
-function AndroidScreenshots() {
-  const [selectedImage, setSelectedImage] = useState(0);
-  const image = ANDROID_PRESENTATION_IMAGES[selectedImage];
-
-  return (
-    <Section className="bg-secondary/40">
-      <SectionHeading
-        eyebrow="Présentation Android"
-        title="Gestion Scolaire Pro Plus dans votre poche"
-        description="Quelques écrans de l'application Android : accueil, tableau de bord, menu et bulletins."
-      />
-      <Tabs value={String(selectedImage)} onValueChange={(v) => setSelectedImage(Number(v))} className="mt-10">
-        <TabsList className="mx-auto flex h-auto flex-wrap justify-center gap-1 rounded-full p-1.5">
-          {ANDROID_PRESENTATION_IMAGES.map((item, index) => (
-            <TabsTrigger key={item.src} value={String(index)} className="rounded-full px-4 py-2">
-              {item.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-      <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border bg-card p-3 shadow-xl sm:p-5">
-        <Image
-          key={image.src}
-          src={image.src}
-          alt={image.alt}
-          width={1080}
-          height={1536}
-          className="mx-auto h-auto max-h-[780px] w-auto max-w-full object-contain"
-          priority={selectedImage === 0}
-        />
       </div>
     </Section>
   );
@@ -573,10 +444,9 @@ export function HomePage() {
     <main id="contenu">
       <Hero />
       <CantineSpotlight />
-      <Screenshots />
-      <AndroidScreenshots />
-      <StatsBand />
-      <Advantages />
+      <ParcoursAnnee />
+      <AtoutsWifi />
+      <GalerieEcrans />
       <SchoolRoles />
       <HowItWorks />
       <PricingPreview />
