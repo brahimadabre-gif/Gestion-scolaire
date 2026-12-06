@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { Link, navigate, useRoute } from "./router";
 import { useAuth } from "./auth-context";
 import { MAIN_NAV, SITE } from "@/lib/site";
+import { NavGlissante } from "./nav-glissante";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import {
@@ -205,26 +206,18 @@ export function SiteHeader() {
           </SheetContent>
         </Sheet>
 
-        {/* Navigation bureau */}
-        <nav className="hidden 2xl:flex items-center gap-1" aria-label="Navigation principale">
-          {MAIN_NAV.map((item) => (
-            <Link
-              key={item.route}
-              to={item.route}
-              className={`rounded-full px-3 py-2 text-[13.5px] font-medium transition-colors ${
-                isActive(item.route)
-                  ? "bg-secondary text-primary"
-                  : item.route === "/videos"
-                    ? "font-bold text-orange-700 hover:bg-secondary/70 dark:text-orange-400"
-                    : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        {/* Navigation bureau (maquette N6 : menus glissants) */}
+        <NavGlissante />
+
 
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <Button
+            size="sm"
+            className="hidden rounded-full bg-gradient-to-br from-orange-600 to-orange-700 px-4 font-bold text-white shadow-[0_6px_16px_-8px_rgba(194,65,12,0.9)] hover:brightness-110 min-[1400px]:flex"
+            onClick={() => navigate("/telecharger")}
+          >
+            <Download className="h-4 w-4" aria-hidden="true" /> Télécharger
+          </Button>
           <ThemeToggle />
 
           {!isLoading && user ? (
