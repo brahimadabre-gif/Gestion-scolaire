@@ -39,7 +39,7 @@ const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.35.apk";
 const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.35.apk";
 const ANDROID_VERSION = "2.3.35";
 const ANDROID_FILE_SIZE = "10 Mo";
-const WINDOWS_VERSION = "2.3.32";
+const WINDOWS_VERSION = "2.3.35";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
 // Ma Cantine Scolaire (logiciel de gestion de la cantine) : fiche Microsoft Store officielle
 const CANTINE_STORE_URL = "https://apps.microsoft.com/detail/9PL8DLSPD4J9?hl=fr-FR&gl=CI";
@@ -52,6 +52,10 @@ const CANTINE_ANDROID_SIZE = "19 Mo";
 const CHANGELOG: Record<"windows" | "android", string> = {
   windows: [
     `## Version ${WINDOWS_VERSION} — Windows`,
+    "- **Sécurité des comptes en ligne** : un ordinateur qui a déjà ses comptes n'accepte que ses propres comptes, et un ordinateur relié à une école n'accepte que les comptes de cette école.",
+    "- **Comptes en ligne** : un compte créé dans GSPP (directeur, adjoint, enseignant) se reconnecte sur un autre PC ou téléphone avec le même identifiant et le même mot de passe, sans recréer de compte ; l'e-mail et le mot de passe du site ouvrent aussi le logiciel.",
+    "- **Écran verrouillé** : le logiciel verrouillé demande le mot de passe et permet de « Changer d'utilisateur ».",
+    "- Reprend les nouveautés de la 2.3.32 :",
     "- **Carte scolaire** : cartes de toute la classe (photo, nom, matricule, QR code, code-barres), 6 modèles, impression A4 recto et verso côte à côte ou carte PVC recto-verso, et export PDF.",
     "- **Certificats et fiche scolaire** : liste « Modèle » avec 5 nouveaux modèles aux couleurs de la République.",
     "- **Bulletins** : 3 nouveaux modèles (A, C en couleur, E) en plus du Classique ; signature du directeur imprimée à la bonne taille ; une nouvelle signature remplace l'ancienne.",
