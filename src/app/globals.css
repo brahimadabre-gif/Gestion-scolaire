@@ -274,9 +274,6 @@ body.avec-offre-bar { padding-bottom: 5.5rem; }
 .vt-bouton:hover { transform: translateY(-1px); border-color: var(--ring); }
 .vt-bouton-on { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
 .vt-etat { margin-top: 12px; min-height: 22px; text-align: center; font-size: 14px; color: var(--muted-foreground); }
-.vt-direct { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: oklch(0.52 0.13 155); margin-bottom: 14px; }
-.vt-direct i { width: 8px; height: 8px; border-radius: 50%; background: oklch(0.68 0.17 155); animation: vt-pulse 2s infinite; }
-@keyframes vt-pulse { 0% { box-shadow: 0 0 0 0 oklch(0.68 0.17 155 / .6); } 70% { box-shadow: 0 0 0 10px oklch(0.68 0.17 155 / 0); } 100% { box-shadow: 0 0 0 0 oklch(0.68 0.17 155 / 0); } }
 
 .vt-recit { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; padding-top: 32px; }
 .vt-etapes { position: relative; padding-left: 34px; }
@@ -344,5 +341,5 @@ body.avec-offre-bar { padding-bottom: 5.5rem; }
   .vt-v-fermer { top: -60px; right: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vt-ecran, .vt-vignette, .vt-trait, .vt-direct i, .vt-visionneuse[open] { animation: none !important; transition: none !important; }
+  .vt-ecran, .vt-vignette, .vt-trait, .vt-visionneuse[open] { animation: none !important; transition: none !important; }
 }

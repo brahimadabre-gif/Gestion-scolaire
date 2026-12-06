@@ -73,7 +73,6 @@ function Hero() {
           </ul>
         </div>
         <div className="animate-fade-up-delay-2">
-          <p className="vt-direct"><i aria-hidden="true" />Démonstration en direct : touchez un bouton</p>
           <DemoWifi auto={4200} />
         </div>
       </div>
