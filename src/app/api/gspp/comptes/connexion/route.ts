@@ -71,19 +71,27 @@ export async function POST(req: Request) {
         if (!relies.length) {
           // Première connexion aux applis avec ce compte du site : son école est créée.
           const nomEcole = (siteUser.establishment || "").trim() || `École de ${siteUser.firstName} ${siteUser.lastName}`.trim();
-          let nouveauCode = nouveauCodeEcole(nomEcole);
-          for (let i = 0; i < 5 && (await db.gsppEcole.findUnique({ where: { code: nouveauCode } })); i++) nouveauCode = nouveauCodeEcole(nomEcole);
-          const ecole = await db.gsppEcole.create({ data: { code: nouveauCode, nom: nomEcole, proprietaireId: siteUser.id } });
-          await db.gsppCompte.create({
+          // Empreinte calculée AVANT de créer l'école : un échec ne laisse pas d'école vide.
+          const passwordHash = await empreinteLogiciel(corps.password);
+          // Une école vide laissée par un essai raté (avant la correction) est réutilisée.
+          let ecole = await db.gsppEcole.findFirst({ where: { proprietaireId: siteUser.id, comptes: { none: {} } }, orderBy: { createdAt: "asc" } });
+          if (!ecole) {
+            let nouveauCode = nouveauCodeEcole(nomEcole);
+            for (let i = 0; i < 5 && (await db.gsppEcole.findUnique({ where: { code: nouveauCode } })); i++) nouveauCode = nouveauCodeEcole(nomEcole);
+            ecole = await db.gsppEcole.create({ data: { code: nouveauCode, nom: nomEcole, proprietaireId: siteUser.id } });
+          }
+          const cree = await db.gsppCompte.create({
             data: {
               ecoleId: ecole.id, localId: `site-${siteUser.id}`, username, siteUserId: siteUser.id,
               displayName: `${siteUser.firstName} ${siteUser.lastName}`.trim() || username,
               role: "primaryAdmin", isPrimary: true, active: true,
-              passwordHash: await empreinteLogiciel(corps.password), modifieLe: new Date(),
+              passwordHash, modifieLe: new Date(),
             },
+            include: { ecole: true },
           });
           await logAction("GSPP_ECOLE_DEPUIS_SITE", siteUser.id, `${ecole.code}`, ip);
-          relies = await db.gsppCompte.findMany({ where: { siteUserId: siteUser.id, ecoleId: ecole.id }, include: { ecole: true } });
+          valides.push(cree); // empreinte toute neuve : inutile de la recalculer
+          relies = [];
         }
         for (const r of relies) {
           if (valides.some((v) => v.id === r.id)) continue;

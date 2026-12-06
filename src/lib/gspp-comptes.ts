@@ -1,5 +1,6 @@
 import "server-only";
 import { pbkdf2, createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { pbkdf2Sha256Js } from "@/lib/pbkdf2-js";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import type { GsppCompte } from "@prisma/client";
@@ -47,30 +48,38 @@ export function normaliserIdentifiant(u: string) {
   return u.trim().toLowerCase();
 }
 
-// Vérifie un mot de passe contre l'empreinte du logiciel (même calcul que verifySecret).
-export function verifierEmpreinte(motDePasse: string, empreinte: unknown): Promise<boolean> {
-  const e = empreinteSchema.safeParse(empreinte);
-  if (!e.success || !motDePasse) return Promise.resolve(false);
-  const sel = Buffer.from(e.data.salt, "base64");
-  const attendu = Buffer.from(e.data.hash, "base64");
-  if (attendu.length !== 32) return Promise.resolve(false);
+// Cloudflare refuse le calcul natif au-delà de 100 000 tours : au-delà, calcul en JavaScript pur.
+const TOURS_NATIFS_MAX = 100_000;
+export const TOURS_LOGICIEL = 210_000; // valeur fixe du logiciel (hashSecret)
+
+function deriver(motDePasse: string, sel: Buffer, tours: number): Promise<Buffer> {
+  const enJs = () => Buffer.from(pbkdf2Sha256Js(motDePasse, new Uint8Array(sel), tours));
+  if (tours > TOURS_NATIFS_MAX) return Promise.resolve(enJs());
   return new Promise((resolve) => {
-    pbkdf2(motDePasse, sel, e.data.iterations, 32, "sha256", (err, cle) => {
-      if (err) return resolve(false);
-      resolve(cle.length === attendu.length && timingSafeEqual(cle, attendu));
-    });
+    try {
+      pbkdf2(motDePasse, sel, tours, 32, "sha256", (err, cle) => resolve(err ? enJs() : cle));
+    } catch {
+      resolve(enJs());
+    }
   });
 }
 
+// Vérifie un mot de passe contre l'empreinte du logiciel (même calcul que verifySecret).
+export async function verifierEmpreinte(motDePasse: string, empreinte: unknown): Promise<boolean> {
+  const e = empreinteSchema.safeParse(empreinte);
+  if (!e.success || !motDePasse) return false;
+  const sel = Buffer.from(e.data.salt, "base64");
+  const attendu = Buffer.from(e.data.hash, "base64");
+  if (attendu.length !== 32) return false;
+  const cle = await deriver(motDePasse, sel, e.data.iterations);
+  return cle.length === attendu.length && timingSafeEqual(cle, attendu);
+}
+
 // Empreinte au format du logiciel (pour un compte du site utilisé dans les applis).
-export function empreinteLogiciel(motDePasse: string): Promise<{ salt: string; hash: string; iterations: number }> {
+export async function empreinteLogiciel(motDePasse: string): Promise<{ salt: string; hash: string; iterations: number }> {
   const sel = randomBytes(16);
-  return new Promise((resolve, reject) => {
-    pbkdf2(motDePasse, sel, 210_000, 32, "sha256", (err, cle) => {
-      if (err) return reject(err);
-      resolve({ salt: sel.toString("base64"), hash: cle.toString("base64"), iterations: 210_000 });
-    });
-  });
+  const cle = await deriver(motDePasse, sel, TOURS_LOGICIEL);
+  return { salt: sel.toString("base64"), hash: cle.toString("base64"), iterations: TOURS_LOGICIEL };
 }
 
 // Après un changement de mot de passe sur le site : les comptes des applis reliés suivent.
