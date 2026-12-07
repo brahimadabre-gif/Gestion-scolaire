@@ -35,10 +35,10 @@ function getClientOs(): OS {
 const subscribeNoop = () => () => {};
 const getServerOs = () => "other" as OS;
 
-const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.35.apk";
-const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.35.apk";
-const ANDROID_VERSION = "2.3.35";
-const ANDROID_FILE_SIZE = "10 Mo";
+const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.37.apk";
+const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.37.apk";
+const ANDROID_VERSION = "2.3.37";
+const ANDROID_FILE_SIZE = "14 Mo";
 const WINDOWS_VERSION = "2.3.35";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
 // Ma Cantine Scolaire (logiciel de gestion de la cantine) : fiche Microsoft Store officielle
@@ -76,6 +76,9 @@ const CHANGELOG: Record<"windows" | "android", string> = {
   ].join("\n"),
   android: [
     `## Version ${ANDROID_VERSION} — Android`,
+    "- **Pays de l'école** : dans Paramètres → En-tête officiel, choisissez la Côte d'Ivoire, le Burkina Faso ou le Mali ; intitulés, emblème et couleurs du pays sur les bulletins, certificats, carte scolaire, caisse et cours de renforcement.",
+    "- **Explication vocale (tablette)** : dans l'assistant, « Écouter l'explication » lit à voix haute l'explication de la page affichée (22 pages), avec sous-titres ; écrivez aussi « explique cette page ».",
+    "- **Sécurité des comptes en ligne** : un téléphone qui a déjà ses comptes n'accepte que ses propres comptes, et un téléphone relié à une école n'accepte que les comptes de cette école. Un compte d'une autre école ou du site ne peut plus ouvrir les données d'un autre appareil.",
     "- **Comptes en ligne** : un compte créé dans GSPP (directeur, adjoint, enseignant) se reconnecte sur un autre téléphone ou PC avec le même identifiant et le même mot de passe, sans recréer de compte ; l'e-mail et le mot de passe du site ouvrent aussi l'application.",
     "- **Carte scolaire** : cartes de toute la classe (photo, nom, matricule, QR code, code-barres), 6 modèles, impression A4 recto et verso côte à côte ou carte PVC, et export PDF.",
     "- **Certificats et fiche scolaire** : liste « Modèle » avec 5 nouveaux modèles aux couleurs de la République.",

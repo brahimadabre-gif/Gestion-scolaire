@@ -2,20 +2,20 @@ import { db } from "@/lib/db";
 import { ok, handle, withPublicLicenseCors } from "@/lib/api-helpers";
 
 const currentRelease = {
-  id: "release-2.3.35",
-  version: "2.3.35",
+  id: "release-2.3.37",
+  version: "2.3.37",
   channel: "stable",
-  releaseDate: new Date("2026-12-05T00:00:00.000Z"),
-  fileSizeMb: 10.1,
+  releaseDate: new Date("2026-12-07T00:00:00.000Z"),
+  fileSizeMb: 13.9,
   minOs: "Android 5.1 ou supérieur, téléphone ou tablette",
   installerName: "APK Android",
-  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.35.apk",
-  changelog: "## Version 2.3.35 (Android)\n- Comptes en ligne : un compte créé dans GSPP (directeur, adjoint, enseignant) se reconnecte sur un autre téléphone ou PC avec le même identifiant et le même mot de passe, sans recréer de compte.\n- Compte du site : l'e-mail et le mot de passe de gestionscolaire.pro ouvrent aussi l'application.\n- Paramètres : nouvelle carte « Comptes en ligne » (code de l'école, synchronisation).\n- Reprend toutes les nouveautés de la 2.3.34.",
-  md5: "a49a0aceb3d48cf9f7ec901836c8d917",
+  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.37.apk",
+  changelog: "## Version 2.3.37 (Android)\n- Pays de l'école : Côte d'Ivoire, Burkina Faso ou Mali, avec intitulés, emblème et couleurs du pays sur les bulletins, certificats, carte scolaire, caisse et cours de renforcement.\n- Explication vocale sur tablette : dans l'assistant, « Écouter l'explication » lit la page affichée à voix haute (22 pages).\n- Sécurité des comptes en ligne : un téléphone qui a déjà ses comptes n'accepte que ses propres comptes ; un téléphone relié à une école n'accepte que les comptes de cette école.\n- Comptes en ligne : un compte créé dans GSPP (directeur, adjoint, enseignant) se reconnecte sur un autre téléphone ou PC avec le même identifiant et le même mot de passe, sans recréer de compte.\n- Compte du site : l'e-mail et le mot de passe de gestionscolaire.pro ouvrent aussi l'application.\n- Paramètres : nouvelle carte « Comptes en ligne » (code de l'école, synchronisation).\n- Reprend toutes les nouveautés de la 2.3.34.",
+  md5: "f1f2aaf7c5e23fab721259831ee5fecd",
   downloads: 0,
   active: true,
-  createdAt: new Date("2026-12-05T00:00:00.000Z"),
-  updatedAt: new Date("2026-12-05T00:00:00.000Z"),
+  createdAt: new Date("2026-12-07T00:00:00.000Z"),
+  updatedAt: new Date("2026-12-07T00:00:00.000Z"),
 };
 
 // Cantine Pro : dernière version publiée par plateforme. À mettre à jour à chaque nouveau setup ou APK
