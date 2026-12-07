@@ -43,8 +43,8 @@ const WINDOWS_VERSION = "2.3.35";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
 // Ma Cantine Scolaire (logiciel de gestion de la cantine) : fiche Microsoft Store officielle
 const CANTINE_STORE_URL = "https://apps.microsoft.com/detail/9PL8DLSPD4J9?hl=fr-FR&gl=CI";
-const CANTINE_ANDROID_URL = "/downloads/Ma-Cantine-Scolaire-1.0.12-BETA1.apk";
-const CANTINE_ANDROID_NAME = "Ma-Cantine-Scolaire-1.0.12-BETA1.apk";
+const CANTINE_ANDROID_URL = "/downloads/Ma-Cantine-Scolaire-1.0.18.apk";
+const CANTINE_ANDROID_NAME = "Ma-Cantine-Scolaire-1.0.18.apk";
 const CANTINE_ANDROID_SIZE = "19 Mo";
 
 // Chaque plateforme a sa propre version : la page n'affiche plus la version
@@ -266,7 +266,7 @@ export function DownloadPage() {
                         {os === "android" ? (
                           <a href={CANTINE_ANDROID_URL} download={CANTINE_ANDROID_NAME}>
                             <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
-                            <span>Télécharger Ma Cantine Scolaire pour Android <span className="whitespace-nowrap">(BETA 1 · {CANTINE_ANDROID_SIZE})</span></span>
+                            <span>Télécharger Ma Cantine Scolaire pour Android <span className="whitespace-nowrap">(version 1.0.18 · {CANTINE_ANDROID_SIZE})</span></span>
                           </a>
                         ) : (
                           <a href={CANTINE_STORE_URL} target="_blank" rel="noopener noreferrer">
@@ -277,7 +277,7 @@ export function DownloadPage() {
                       </Button>
                       <p className="mt-3 break-words text-center text-xs text-muted-foreground">
                         {os === "android"
-                          ? `Ma Cantine Scolaire BETA 1 · Fichier : ${CANTINE_ANDROID_NAME} · Android 7.0 ou supérieur`
+                          ? `Ma Cantine Scolaire 1.0.18 · Fichier : ${CANTINE_ANDROID_NAME} · Android 7.0 ou supérieur`
                           : "Ma Cantine Scolaire BETA 1 · Microsoft Store · Windows 10 64 bits ou supérieur"}
                       </p>
                     </div>
