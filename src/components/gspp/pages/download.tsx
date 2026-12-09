@@ -39,7 +39,7 @@ const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.37.apk";
 const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.37.apk";
 const ANDROID_VERSION = "2.3.37";
 const ANDROID_FILE_SIZE = "14 Mo";
-const WINDOWS_VERSION = "2.3.35";
+const WINDOWS_VERSION = "2.3.37";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
 // Ma Cantine Scolaire (logiciel de gestion de la cantine) : fiche Microsoft Store officielle
 const CANTINE_STORE_URL = "https://apps.microsoft.com/detail/9PL8DLSPD4J9?hl=fr-FR&gl=CI";
@@ -52,6 +52,14 @@ const CANTINE_ANDROID_SIZE = "19 Mo";
 const CHANGELOG: Record<"windows" | "android", string> = {
   windows: [
     `## Version ${WINDOWS_VERSION} — Windows`,
+    "- **Ouverture directe** : avec « Se souvenir de moi », le logiciel s'ouvre directement sur le tableau de bord, sans écran verrouillé ni mot de passe ; l'écran verrouillé n'apparaît que si vous cliquez sur 🔒 Verrouiller.",
+    "- **Fluidité** : changement de page plus léger, Bulletins s'ouvre plus vite (testé avec 650 élèves).",
+    "- **Import intelligent des élèves** : une liste de classe enregistrée en quelques secondes depuis un fichier Excel, Word, PDF ou une simple photo, sans connexion Internet ; en-têtes officiels et signatures ignorés, relecture avant l'enregistrement, pas de doublons.",
+    "- Reprend les nouveautés de la 2.3.36 :",
+    "- **Explication vocale** : dans l'assistant, « Écouter l'explication » lit à voix haute l'explication de la page affichée (22 pages), avec sous-titres ; écrivez aussi « explique cette page ».",
+    "- **Bulletins** : les couleurs du pays choisi (Burkina Faso, etc.) sont bien appliquées, même pour une école enregistrée avant ce choix.",
+    "- **Mises à jour** : les corrections du logiciel sont prises en compte dès le redémarrage.",
+    "- Reprend les nouveautés de la 2.3.35 :",
     "- **Sécurité des comptes en ligne** : un ordinateur qui a déjà ses comptes n'accepte que ses propres comptes, et un ordinateur relié à une école n'accepte que les comptes de cette école.",
     "- **Comptes en ligne** : un compte créé dans GSPP (directeur, adjoint, enseignant) se reconnecte sur un autre PC ou téléphone avec le même identifiant et le même mot de passe, sans recréer de compte ; l'e-mail et le mot de passe du site ouvrent aussi le logiciel.",
     "- **Écran verrouillé** : le logiciel verrouillé demande le mot de passe et permet de « Changer d'utilisateur ».",
@@ -76,6 +84,7 @@ const CHANGELOG: Record<"windows" | "android", string> = {
   ].join("\n"),
   android: [
     `## Version ${ANDROID_VERSION} — Android`,
+    "- **Import intelligent des élèves** : une liste de classe enregistrée en quelques secondes depuis un fichier Excel, Word, PDF ou une photo de la liste ; relecture avant l'enregistrement, pas de doublons.",
     "- **Pays de l'école** : dans Paramètres → En-tête officiel, choisissez la Côte d'Ivoire, le Burkina Faso ou le Mali ; intitulés, emblème et couleurs du pays sur les bulletins, certificats, carte scolaire, caisse et cours de renforcement.",
     "- **Explication vocale (tablette)** : dans l'assistant, « Écouter l'explication » lit à voix haute l'explication de la page affichée (22 pages), avec sous-titres ; écrivez aussi « explique cette page ».",
     "- **Sécurité des comptes en ligne** : un téléphone qui a déjà ses comptes n'accepte que ses propres comptes, et un téléphone relié à une école n'accepte que les comptes de cette école. Un compte d'une autre école ou du site ne peut plus ouvrir les données d'un autre appareil.",
