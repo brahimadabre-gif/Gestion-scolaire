@@ -35,9 +35,9 @@ function getClientOs(): OS {
 const subscribeNoop = () => () => {};
 const getServerOs = () => "other" as OS;
 
-const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.37.apk";
-const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.37.apk";
-const ANDROID_VERSION = "2.3.37";
+const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.38.apk";
+const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.38.apk";
+const ANDROID_VERSION = "2.3.38";
 const ANDROID_FILE_SIZE = "14 Mo";
 const WINDOWS_VERSION = "2.3.37";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
@@ -84,6 +84,11 @@ const CHANGELOG: Record<"windows" | "android", string> = {
   ].join("\n"),
   android: [
     `## Version ${ANDROID_VERSION} — Android`,
+    "- **Import intelligent, nouvelle fenêtre** : grande fenêtre de vérification sans défilement de côté, compteurs garçons, filles, redoublants et « à vérifier » en direct.",
+    "- **Import intelligent, meilleure lecture** : listes tout en noir reconnues grâce à la colonne Genre (F / M), colonnes Nom et Prénoms séparées, dates de naissance lues même quand l'intitulé est sur deux lignes ; photos lues plus vite sur les petits téléphones.",
+    "- **Rangement** : le nombre d'admis, de refusés et les pourcentages correspondent aux vrais résultats.",
+    "- **Gestion des matières** : l'écran ne se fige plus après la saisie d'une matière au clavier.",
+    "- **Saisie des notes** : bouton « Exporter PDF » retiré.",
     "- **Import intelligent des élèves** : une liste de classe enregistrée en quelques secondes depuis un fichier Excel, Word, PDF ou une photo de la liste ; relecture avant l'enregistrement, pas de doublons.",
     "- **Pays de l'école** : dans Paramètres → En-tête officiel, choisissez la Côte d'Ivoire, le Burkina Faso ou le Mali ; intitulés, emblème et couleurs du pays sur les bulletins, certificats, carte scolaire, caisse et cours de renforcement.",
     "- **Explication vocale (tablette)** : dans l'assistant, « Écouter l'explication » lit à voix haute l'explication de la page affichée (22 pages), avec sous-titres ; écrivez aussi « explique cette page ».",

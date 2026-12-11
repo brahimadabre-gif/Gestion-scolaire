@@ -2,20 +2,20 @@ import { db } from "@/lib/db";
 import { ok, handle, withPublicLicenseCors } from "@/lib/api-helpers";
 
 const currentRelease = {
-  id: "release-2.3.37",
-  version: "2.3.37",
+  id: "release-2.3.38",
+  version: "2.3.38",
   channel: "stable",
-  releaseDate: new Date("2026-12-07T00:00:00.000Z"),
+  releaseDate: new Date("2026-12-11T00:00:00.000Z"),
   fileSizeMb: 13.9,
   minOs: "Android 5.1 ou supérieur, téléphone ou tablette",
   installerName: "APK Android",
-  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.37.apk",
-  changelog: "## Version 2.3.37 (Android)\n- Pays de l'école : Côte d'Ivoire, Burkina Faso ou Mali, avec intitulés, emblème et couleurs du pays sur les bulletins, certificats, carte scolaire, caisse et cours de renforcement.\n- Explication vocale sur tablette : dans l'assistant, « Écouter l'explication » lit la page affichée à voix haute (22 pages).\n- Sécurité des comptes en ligne : un téléphone qui a déjà ses comptes n'accepte que ses propres comptes ; un téléphone relié à une école n'accepte que les comptes de cette école.\n- Comptes en ligne : un compte créé dans GSPP (directeur, adjoint, enseignant) se reconnecte sur un autre téléphone ou PC avec le même identifiant et le même mot de passe, sans recréer de compte.\n- Compte du site : l'e-mail et le mot de passe de gestionscolaire.pro ouvrent aussi l'application.\n- Paramètres : nouvelle carte « Comptes en ligne » (code de l'école, synchronisation).\n- Reprend toutes les nouveautés de la 2.3.34.",
-  md5: "f1f2aaf7c5e23fab721259831ee5fecd",
+  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.38.apk",
+  changelog: "## Version 2.3.38 (Android)\n- Import intelligent : nouvelle fenêtre de vérification, sans défilement de côté, avec les compteurs garçons, filles, redoublants et « à vérifier » en direct.\n- Import intelligent : les listes dont tous les noms sont en noir sont reconnues grâce à la colonne Genre (F / M) ; colonnes Nom et Prénoms séparées bien lues ; dates de naissance lues même quand l'intitulé est sur deux lignes.\n- Import intelligent : lecture des photos plus rapide, l'écran ne se fige plus sur les téléphones peu puissants.\n- Rangement : le nombre d'admis, de refusés et les pourcentages correspondent aux vrais résultats.\n- Gestion des matières : l'écran ne se fige plus après la saisie d'une matière au clavier.\n- Saisie des notes : bouton « Exporter PDF » retiré.\n- Reprend toutes les nouveautés de la 2.3.37.",
+  md5: "5565a4321329734e5a694ffceec1f035",
   downloads: 0,
   active: true,
-  createdAt: new Date("2026-12-07T00:00:00.000Z"),
-  updatedAt: new Date("2026-12-07T00:00:00.000Z"),
+  createdAt: new Date("2026-12-11T00:00:00.000Z"),
+  updatedAt: new Date("2026-12-11T00:00:00.000Z"),
 };
 
 // Cantine Pro : dernière version publiée par plateforme. À mettre à jour à chaque nouveau setup ou APK
