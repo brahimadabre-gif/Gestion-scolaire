@@ -930,7 +930,7 @@ export function AdminPage() {
 
   const TABS = [
     { id: "overview", label: "Tableau de bord", icon: LayoutDashboard },
-    { id: "visits", label: "Statistiques du site", icon: Eye },
+    { id: "visits", label: "Statistiques et téléchargements", icon: Eye },
     { id: "users", label: "Utilisateurs", icon: Users },
     { id: "subscriptions", label: "Abonnements", icon: ArrowUpCircle },
     { id: "licenses", label: "Gestion des licences", icon: KeyRound },

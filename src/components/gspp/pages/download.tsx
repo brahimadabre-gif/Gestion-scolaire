@@ -115,6 +115,16 @@ const CHANGELOG: Record<"windows" | "android", string> = {
   ].join("\n"),
 };
 
+// Compte un clic sur un bouton « Télécharger » (anonyme, voir /api/downloads). N'empêche jamais le téléchargement.
+function compterTelechargement(produit: "GSPP" | "CANTINE", plateforme: "WINDOWS" | "ANDROID", version?: string) {
+  try {
+    void fetch("/api/downloads", {
+      method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ produit, plateforme, version }),
+    }).catch(() => undefined);
+  } catch { /* rien */ }
+}
+
 export function DownloadPage() {
   const { user, subscription } = useAuth();
   // OS détecté automatiquement (client uniquement) — l'utilisateur peut le changer via les onglets
@@ -224,14 +234,14 @@ export function DownloadPage() {
                   {/* La version Windows est distribuée via la page Microsoft Store officielle. */}
                   {os === "windows" ? (
                     <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal rounded-full px-5 py-3 text-center text-[15px] leading-snug sm:text-base">
-                      <a href={WINDOWS_STORE_URL} target="_blank" rel="noopener noreferrer">
+                      <a href={WINDOWS_STORE_URL} target="_blank" rel="noopener noreferrer" onClick={() => compterTelechargement("GSPP", "WINDOWS", WINDOWS_VERSION)}>
                         <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
                         <span>Télécharger depuis <span className="whitespace-nowrap">Microsoft Store</span></span>
                       </a>
                     </Button>
                   ) : os === "android" ? (
                     <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal rounded-full px-5 py-3 text-center text-[15px] leading-snug sm:text-base">
-                      <a href={ANDROID_INSTALLER_URL} download={ANDROID_INSTALLER_NAME}>
+                      <a href={ANDROID_INSTALLER_URL} download={ANDROID_INSTALLER_NAME} onClick={() => compterTelechargement("GSPP", "ANDROID", ANDROID_VERSION)}>
                         <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
                         <span>Télécharger pour Android{" "}<span className="whitespace-nowrap">v{ANDROID_VERSION} ({ANDROID_FILE_SIZE})</span></span>
                       </a>
@@ -278,12 +288,12 @@ export function DownloadPage() {
                       </div>
                       <Button asChild size="lg" className="mt-4 h-auto min-h-12 w-full whitespace-normal rounded-full bg-emerald-700 px-5 py-3 text-center text-[15px] leading-snug hover:bg-emerald-800 sm:text-base">
                         {os === "android" ? (
-                          <a href={CANTINE_ANDROID_URL} download={CANTINE_ANDROID_NAME}>
+                          <a href={CANTINE_ANDROID_URL} download={CANTINE_ANDROID_NAME} onClick={() => compterTelechargement("CANTINE", "ANDROID", "1.0.18")}>
                             <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
                             <span>Télécharger Ma Cantine Scolaire pour Android <span className="whitespace-nowrap">(version 1.0.18 · {CANTINE_ANDROID_SIZE})</span></span>
                           </a>
                         ) : (
-                          <a href={CANTINE_STORE_URL} target="_blank" rel="noopener noreferrer">
+                          <a href={CANTINE_STORE_URL} target="_blank" rel="noopener noreferrer" onClick={() => compterTelechargement("CANTINE", "WINDOWS")}>
                             <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" />
                             <span>Télécharger Ma Cantine Scolaire <span className="whitespace-nowrap">(BETA 1)</span></span>
                           </a>
