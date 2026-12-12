@@ -35,10 +35,10 @@ function getClientOs(): OS {
 const subscribeNoop = () => () => {};
 const getServerOs = () => "other" as OS;
 
-const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.38.apk";
-const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.38.apk";
-const ANDROID_VERSION = "2.3.38";
-const ANDROID_FILE_SIZE = "14 Mo";
+const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.39.apk";
+const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.39.apk";
+const ANDROID_VERSION = "2.3.39";
+const ANDROID_FILE_SIZE = "15 Mo";
 const WINDOWS_VERSION = "2.3.38";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
 // Ma Cantine Scolaire (logiciel de gestion de la cantine) : fiche Microsoft Store officielle
@@ -90,6 +90,7 @@ const CHANGELOG: Record<"windows" | "android", string> = {
   ].join("\n"),
   android: [
     `## Version ${ANDROID_VERSION} — Android`,
+    "- **Essai gratuit protégé** : la date de début de l'essai de 30 jours est gardée par le site ; désinstaller puis réinstaller l'application ne redonne plus un nouvel essai sur le même téléphone. Sans Internet, rien ne change.",
     "- **Import intelligent, nouvelle fenêtre** : grande fenêtre de vérification sans défilement de côté, compteurs garçons, filles, redoublants et « à vérifier » en direct.",
     "- **Import intelligent, meilleure lecture** : listes tout en noir reconnues grâce à la colonne Genre (F / M), colonnes Nom et Prénoms séparées, dates de naissance lues même quand l'intitulé est sur deux lignes ; photos lues plus vite sur les petits téléphones.",
     "- **Rangement** : le nombre d'admis, de refusés et les pourcentages correspondent aux vrais résultats.",
