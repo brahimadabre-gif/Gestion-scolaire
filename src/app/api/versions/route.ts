@@ -10,7 +10,7 @@ const currentRelease = {
   minOs: "Android 5.1 ou supérieur, téléphone ou tablette",
   installerName: "APK Android",
   downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.41.apk",
-  changelog: "## Version 2.3.41 (Android)\n- Impression du Rangement : colonnes ajustées au nombre de matières (le total et la décision ne débordent plus), notes centrées quand un nom long passe sur deux lignes.\n- Tableau de bord : le taux de réussite d'une classe est calculé comme dans le Rangement.\n- Groupe d'EPS (CE2, CM1, CM2) : le bouton Imprimer ouvre la fenêtre de choix du modèle ; document Classique sur une page A4 avec les signatures de l'enseignant(e) et du Directeur, cadre du Directeur à droite.\n- Recherche : une seule loupe dans les cases « Rechercher un élève ».\n- Tableau de bord (CP1, CP2, CE1, CE2) : quand une classe est choisie, la répartition des moyennes, la moyenne du graphique d'évolution, les moyennes par matière et la ligne « École » sont maintenant sur 10, comme la moyenne de la classe.\n- Groupe d'EPS (CP1, CP2, CE1) : nouveau tableau de bord moderne qui suit le mode clair, confort ou sombre.\n- Groupe d'EPS : 5 modèles d'impression au choix présentés en miniatures, signatures électroniques de l'enseignant(e) et du Directeur ajoutées automatiquement.\n- Saisie des notes : onglets de compositions plus lisibles et bouton « + Ajouter une composition » qui propose le bon numéro.\n- Calculs : écarts de 0,01 corrigés sur les moyennes annuelles CP-CE, les moyennes de classe et le tableau de bord.",
+  changelog: "## Version 2.3.41 (Android)\n- Améliorations de l’affichage et des documents imprimés.\n- Corrections et optimisations.",
   md5: "71fa1cb695771ff40e67024cb79303eb",
   downloads: 0,
   active: true,
