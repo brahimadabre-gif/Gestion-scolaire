@@ -39,7 +39,7 @@ const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.38.apk";
 const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.38.apk";
 const ANDROID_VERSION = "2.3.38";
 const ANDROID_FILE_SIZE = "14 Mo";
-const WINDOWS_VERSION = "2.3.37";
+const WINDOWS_VERSION = "2.3.38";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
 // Ma Cantine Scolaire (logiciel de gestion de la cantine) : fiche Microsoft Store officielle
 const CANTINE_STORE_URL = "https://apps.microsoft.com/detail/9PL8DLSPD4J9?hl=fr-FR&gl=CI";
@@ -52,6 +52,12 @@ const CANTINE_ANDROID_SIZE = "19 Mo";
 const CHANGELOG: Record<"windows" | "android", string> = {
   windows: [
     `## Version ${WINDOWS_VERSION} — Windows`,
+    "- **Import intelligent** : nouvelle fenêtre de vérification, grande et sans défilement de côté, avec les compteurs garçons, filles, redoublants et « à vérifier » mis à jour en direct.",
+    "- **Listes en noir** : quand tous les noms sont écrits en noir, filles et garçons sont reconnus grâce à la colonne Genre (F / M) ; les listes avec les filles en rouge fonctionnent comme avant.",
+    "- **Dates de naissance** : colonnes « Nom » et « Prénoms » séparées bien lues, intitulé « Date de naissance » sur deux lignes reconnu, dates importées.",
+    "- **Rangement** : le nombre d'admis, de refusés et les pourcentages des tableaux du bas correspondent aux vrais résultats.",
+    "- **Saisie des notes** : bouton « Exporter PDF » retiré.",
+    "- Reprend les nouveautés de la 2.3.37 :",
     "- **Ouverture directe** : avec « Se souvenir de moi », le logiciel s'ouvre directement sur le tableau de bord, sans écran verrouillé ni mot de passe ; l'écran verrouillé n'apparaît que si vous cliquez sur 🔒 Verrouiller.",
     "- **Fluidité** : changement de page plus léger, Bulletins s'ouvre plus vite (testé avec 650 élèves).",
     "- **Import intelligent des élèves** : une liste de classe enregistrée en quelques secondes depuis un fichier Excel, Word, PDF ou une simple photo, sans connexion Internet ; en-têtes officiels et signatures ignorés, relecture avant l'enregistrement, pas de doublons.",
