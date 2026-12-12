@@ -39,7 +39,7 @@ const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.39-eps.apk";
 const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.39-eps.apk";
 const ANDROID_VERSION = "2.3.39";
 const ANDROID_FILE_SIZE = "15 Mo";
-const WINDOWS_VERSION = "2.3.38";
+const WINDOWS_VERSION = "2.3.39";
 const WINDOWS_STORE_URL = "https://apps.microsoft.com/detail/9N71Q8PTCPCZ?hl=fr-011&gl=CI&ocid=pdpshare";
 // Ma Cantine Scolaire (logiciel de gestion de la cantine) : fiche Microsoft Store officielle
 const CANTINE_STORE_URL = "https://apps.microsoft.com/detail/9PL8DLSPD4J9?hl=fr-FR&gl=CI";
@@ -52,6 +52,11 @@ const CANTINE_ANDROID_SIZE = "19 Mo";
 const CHANGELOG: Record<"windows" | "android", string> = {
   windows: [
     `## Version ${WINDOWS_VERSION} — Windows`,
+    "- **Groupe d'EPS, nouveau tableau de bord** (CP1, CP2, CE1) : tailles moyennes, filles / garçons et groupes en cartes, en mode clair, confort ou sombre.",
+    "- **Groupe d'EPS, impression** : 5 modèles au choix pour toutes les classes, présentés en miniatures, avec les signatures électroniques de l'enseignant(e) et du Directeur ajoutées automatiquement.",
+    "- **Saisie des notes** : la touche Entrée sur la dernière note passe à l'élève suivant ; onglets de compositions plus lisibles ; bouton « + Ajouter une composition » qui propose le bon numéro.",
+    "- **Calculs** : écarts de 0,01 corrigés sur les moyennes annuelles CP-CE, les moyennes de classe et le tableau de bord.",
+    "- Reprend les nouveautés de la 2.3.38 :",
     "- **Import intelligent** : nouvelle fenêtre de vérification, grande et sans défilement de côté, avec les compteurs garçons, filles, redoublants et « à vérifier » mis à jour en direct.",
     "- **Listes en noir** : quand tous les noms sont écrits en noir, filles et garçons sont reconnus grâce à la colonne Genre (F / M) ; les listes avec les filles en rouge fonctionnent comme avant.",
     "- **Dates de naissance** : colonnes « Nom » et « Prénoms » séparées bien lues, intitulé « Date de naissance » sur deux lignes reconnu, dates importées.",

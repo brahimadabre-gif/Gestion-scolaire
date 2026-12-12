@@ -146,7 +146,7 @@ function ImportSpotlight() {
         <div className="flex flex-col gap-6 md:flex-row md:items-center">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-orange-700 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">Module · Version 2.3.38</span>
+              <span className="rounded-full bg-orange-700 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">Module · Version 2.3.39</span>
               <span className="text-xs font-medium text-muted-foreground">Sur Windows et Android</span>
             </div>
             <h2 id="titre-import" className="mt-3 flex items-center gap-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -171,7 +171,7 @@ function ImportSpotlight() {
           <div className="flex shrink-0 flex-col gap-3 md:w-64">
             <Button size="lg" className="rounded-full bg-orange-700 text-white hover:bg-orange-800" onClick={() => navigate("/telecharger")}>
               <Download className="mr-1.5 h-4 w-4" aria-hidden="true" />
-              Télécharger la 2.3.38
+              Télécharger la 2.3.39
             </Button>
             <p className="flex items-center justify-center gap-3 text-xs text-muted-foreground">
               <span className="flex items-center gap-1"><Monitor className="h-3.5 w-3.5" aria-hidden="true" /> Microsoft Store</span>
