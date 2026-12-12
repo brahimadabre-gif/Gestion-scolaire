@@ -2,16 +2,16 @@ import { db } from "@/lib/db";
 import { ok, handle, withPublicLicenseCors } from "@/lib/api-helpers";
 
 const currentRelease = {
-  id: "release-2.3.39",
+  id: "release-2.3.39-eps",
   version: "2.3.39",
   channel: "stable",
   releaseDate: new Date("2026-12-12T00:00:00.000Z"),
   fileSizeMb: 15.0,
   minOs: "Android 5.1 ou supérieur, téléphone ou tablette",
   installerName: "APK Android",
-  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.39.apk",
-  changelog: "## Version 2.3.39 (Android)\n- Essai gratuit : la date de début de l'essai de 30 jours est gardée par le site ; désinstaller puis réinstaller ne redonne plus un nouvel essai sur le même téléphone. Sans Internet, l'application fonctionne comme avant.\n- Import intelligent : nouvelle fenêtre de vérification, sans défilement de côté, avec les compteurs garçons, filles, redoublants et « à vérifier » en direct.\n- Import intelligent : les listes dont tous les noms sont en noir sont reconnues grâce à la colonne Genre (F / M) ; colonnes Nom et Prénoms séparées bien lues ; dates de naissance lues même quand l'intitulé est sur deux lignes.\n- Import intelligent : lecture des photos plus rapide, l'écran ne se fige plus sur les téléphones peu puissants.\n- Rangement : le nombre d'admis, de refusés et les pourcentages correspondent aux vrais résultats.\n- Gestion des matières : l'écran ne se fige plus après la saisie d'une matière au clavier.\n- Saisie des notes : bouton « Exporter PDF » retiré.\n- Reprend toutes les nouveautés de la 2.3.37.",
-  md5: "1a42e4ba2a3a93a39f0e850c1d2e6984",
+  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.39-eps.apk",
+  changelog: "## Version 2.3.39 (Android)\n- Groupe d'EPS (CP1, CP2, CE1) : nouveau tableau de bord moderne qui suit le mode clair, confort ou sombre.\n- Groupe d'EPS : 5 modèles d'impression au choix présentés en miniatures, signatures électroniques de l'enseignant(e) et du Directeur ajoutées automatiquement.\n- Saisie des notes : onglets de compositions plus lisibles et bouton « + Ajouter une composition » qui propose le bon numéro.\n- Calculs : écarts de 0,01 corrigés sur les moyennes annuelles CP-CE, les moyennes de classe et le tableau de bord.",
+  md5: "0697c80fcba230126ad9251bdff84aa5",
   downloads: 0,
   active: true,
   createdAt: new Date("2026-12-12T00:00:00.000Z"),

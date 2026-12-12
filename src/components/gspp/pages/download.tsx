@@ -35,8 +35,8 @@ function getClientOs(): OS {
 const subscribeNoop = () => () => {};
 const getServerOs = () => "other" as OS;
 
-const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.39.apk";
-const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.39.apk";
+const ANDROID_INSTALLER_URL = "/downloads/Gestion-Scolaire-Pro-v2.3.39-eps.apk";
+const ANDROID_INSTALLER_NAME = "Gestion-Scolaire-Pro-v2.3.39-eps.apk";
 const ANDROID_VERSION = "2.3.39";
 const ANDROID_FILE_SIZE = "15 Mo";
 const WINDOWS_VERSION = "2.3.38";
@@ -90,6 +90,10 @@ const CHANGELOG: Record<"windows" | "android", string> = {
   ].join("\n"),
   android: [
     `## Version ${ANDROID_VERSION} — Android`,
+    "- **Groupe d'EPS, nouveau tableau de bord** (CP1, CP2, CE1) : tailles moyennes, filles / garçons et groupes en cartes, en mode clair, confort ou sombre.",
+    "- **Groupe d'EPS, impression** : 5 modèles au choix en miniatures, avec les signatures électroniques de l'enseignant(e) et du Directeur ajoutées automatiquement.",
+    "- **Saisie des notes** : onglets de compositions plus lisibles et bouton « + Ajouter une composition ».",
+    "- **Calculs** : écarts de 0,01 corrigés sur les moyennes annuelles CP-CE et les moyennes de classe.",
     "- **Essai gratuit protégé** : la date de début de l'essai de 30 jours est gardée par le site ; désinstaller puis réinstaller l'application ne redonne plus un nouvel essai sur le même téléphone. Sans Internet, rien ne change.",
     "- **Import intelligent, nouvelle fenêtre** : grande fenêtre de vérification sans défilement de côté, compteurs garçons, filles, redoublants et « à vérifier » en direct.",
     "- **Import intelligent, meilleure lecture** : listes tout en noir reconnues grâce à la colonne Genre (F / M), colonnes Nom et Prénoms séparées, dates de naissance lues même quand l'intitulé est sur deux lignes ; photos lues plus vite sur les petits téléphones.",
