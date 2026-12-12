@@ -2,16 +2,16 @@ import { db } from "@/lib/db";
 import { ok, handle, withPublicLicenseCors } from "@/lib/api-helpers";
 
 const currentRelease = {
-  id: "release-2.3.39-eps",
-  version: "2.3.39",
+  id: "release-2.3.40",
+  version: "2.3.40",
   channel: "stable",
   releaseDate: new Date("2026-12-12T00:00:00.000Z"),
   fileSizeMb: 15.0,
   minOs: "Android 5.1 ou supérieur, téléphone ou tablette",
   installerName: "APK Android",
-  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.39-eps.apk",
-  changelog: "## Version 2.3.39 (Android)\n- Groupe d'EPS (CP1, CP2, CE1) : nouveau tableau de bord moderne qui suit le mode clair, confort ou sombre.\n- Groupe d'EPS : 5 modèles d'impression au choix présentés en miniatures, signatures électroniques de l'enseignant(e) et du Directeur ajoutées automatiquement.\n- Saisie des notes : onglets de compositions plus lisibles et bouton « + Ajouter une composition » qui propose le bon numéro.\n- Calculs : écarts de 0,01 corrigés sur les moyennes annuelles CP-CE, les moyennes de classe et le tableau de bord.",
-  md5: "0697c80fcba230126ad9251bdff84aa5",
+  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.40.apk",
+  changelog: "## Version 2.3.40 (Android)\n- Tableau de bord (CP1, CP2, CE1, CE2) : quand une classe est choisie, la répartition des moyennes, la moyenne du graphique d'évolution, les moyennes par matière et la ligne « École » sont maintenant sur 10, comme la moyenne de la classe.\n- Groupe d'EPS (CP1, CP2, CE1) : nouveau tableau de bord moderne qui suit le mode clair, confort ou sombre.\n- Groupe d'EPS : 5 modèles d'impression au choix présentés en miniatures, signatures électroniques de l'enseignant(e) et du Directeur ajoutées automatiquement.\n- Saisie des notes : onglets de compositions plus lisibles et bouton « + Ajouter une composition » qui propose le bon numéro.\n- Calculs : écarts de 0,01 corrigés sur les moyennes annuelles CP-CE, les moyennes de classe et le tableau de bord.",
+  md5: "df9d18abb1248fc97f4b2e0af89932f0",
   downloads: 0,
   active: true,
   createdAt: new Date("2026-12-12T00:00:00.000Z"),
