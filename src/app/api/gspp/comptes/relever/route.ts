@@ -14,6 +14,8 @@ const PAGE = 200;
 const corpsSchema = z.object({
   acquitter: z.array(z.string().min(1).max(60)).max(4_000).optional(),
   deja: z.array(z.string().min(1).max(60)).max(4_000).optional(),
+  // Taille de lot voulue (téléphone sur connexion lente : plus petit). Par défaut LOT_MAX.
+  max: z.number().int().min(500_000).max(LOT_MAX).optional(),
 });
 
 export async function POST(req: Request) {
@@ -42,7 +44,7 @@ export async function POST(req: Request) {
     const choisis: string[] = [];
     let total = 0;
     for (const e of liste) {
-      if (choisis.length && total + e.taille > LOT_MAX) break;
+      if (choisis.length && total + e.taille > (corps.max ?? LOT_MAX)) break;
       choisis.push(e.id); total += e.taille;
     }
     const envois = choisis.length ? await db.gsppEnvoi.findMany({
