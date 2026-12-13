@@ -424,6 +424,7 @@ model GsppEcole {
 
   comptes   GsppCompte[]
   appareils GsppAppareil[]
+  envois    GsppEnvoi[]
 
   @@index([proprietaireId])
 }
@@ -473,4 +474,30 @@ model GsppAppareil {
   revoqueLe  DateTime?
 
   @@index([compteId])
+}
+
+// Synchronisation par Internet (13/12/2026) : « boîte aux lettres » de l'école.
+// Un enseignant dépose les données de sa classe pour la direction ; la direction
+// dépose pour chaque classe les données à envoyer à l'enseignant. Le paquet
+// (compressé) est effacé dès qu'il est reçu, et au plus tard après 30 jours.
+model GsppEnvoi {
+  id           String    @id @default(cuid())
+  ecoleId      String
+  ecole        GsppEcole @relation(fields: [ecoleId], references: [id], onDelete: Cascade)
+  sens         String // versDirection | versEnseignant
+  classe       String
+  deCompteId   String // GsppCompte.id de l'expéditeur
+  auteur       String
+  // Un gros paquet est découpé en morceaux (groupe + numéro de partie) : jamais d'échec de taille.
+  groupe       String
+  partie       Int
+  total        Int
+  contenu      String // morceau du paquet compressé (gzip) en base64
+  taille       Int
+  createdAt    DateTime  @default(now())
+  expireLe     DateTime
+
+  @@unique([ecoleId, groupe, partie])
+  @@index([ecoleId, sens, classe])
+  @@index([expireLe])
 }
