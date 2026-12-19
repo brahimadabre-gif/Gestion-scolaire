@@ -425,6 +425,10 @@ model GsppEcole {
   comptes   GsppCompte[]
   appareils GsppAppareil[]
   envois    GsppEnvoi[]
+  sauvegardes GsppSauvegarde[]
+  etats       GsppEtat[]
+  etatTetes   GsppEtatTete[]
+  etatJournal GsppEtatJournal[]
 
   @@index([proprietaireId])
 }
@@ -500,4 +504,86 @@ model GsppEnvoi {
   @@unique([ecoleId, groupe, partie])
   @@index([ecoleId, sens, classe])
   @@index([expireLe])
+}
+
+// Sauvegarde complète de l'école en ligne (15/12/2026), SANS les photos des élèves.
+// Seule la direction dépose et récupère. La sauvegarde (compressée gzip, en base64)
+// est découpée en morceaux ; les 3 sauvegardes complètes les plus récentes sont gardées.
+model GsppSauvegarde {
+  id          String    @id @default(cuid())
+  ecoleId     String
+  ecole       GsppEcole @relation(fields: [ecoleId], references: [id], onDelete: Cascade)
+  groupe      String
+  partie      Int
+  total       Int
+  contenu     String // morceau de la sauvegarde compressée, en base64
+  taille      Int
+  tailleBrute Int // taille de la sauvegarde avant compression (octets), pour l'affichage
+  eleves      Int
+  classes     Int
+  version     String?
+  deCompteId  String
+  auteur      String
+  createdAt   DateTime  @default(now())
+
+  @@unique([ecoleId, groupe, partie])
+  @@index([ecoleId, createdAt])
+}
+
+// Synchronisation du compte (19/12/2026) : « état de l'école » partagé par les appareils d'un compte.
+// Périmètre « ecole » (direction) ou « classe:<classe> » (enseignant). Chaque dépôt complet devient
+// une révision (1, 2, 3…) ; un dépôt parti d'une révision dépassée est refusé (« rafraîchir d'abord »).
+// L'état (compressé gzip, en base64) est découpé en morceaux ; les 10 dernières révisions sont gardées.
+model GsppEtat {
+  id              String    @id @default(cuid())
+  ecoleId         String
+  ecole           GsppEcole @relation(fields: [ecoleId], references: [id], onDelete: Cascade)
+  perimetre       String
+  groupe          String
+  partie          Int
+  total           Int
+  revision        Int       @default(0) // 0 tant que le dépôt n'est pas complet et accepté
+  depuisRevision  Int
+  contenu         String // morceau de l'état compressé, en base64
+  taille          Int
+  tailleBrute     Int
+  eleves          Int
+  classes         Int
+  versionLogiciel String?
+  deCompteId      String
+  deAppareilId    String
+  auteur          String
+  createdAt       DateTime  @default(now())
+
+  @@unique([ecoleId, groupe, partie])
+  @@index([ecoleId, perimetre, revision])
+}
+
+// Dernière révision de chaque périmètre : avancée seulement si elle n'a pas changé entre-temps.
+model GsppEtatTete {
+  ecoleId   String
+  ecole     GsppEcole @relation(fields: [ecoleId], references: [id], onDelete: Cascade)
+  perimetre String
+  revision  Int
+  groupe    String
+  total     Int
+  majLe     DateTime  @updatedAt
+
+  @@id([ecoleId, perimetre])
+}
+
+// Trace technique sans données personnelles : diagnostic et limite de fréquence comptée en base.
+model GsppEtatJournal {
+  id         String    @id @default(cuid())
+  ecoleId    String
+  ecole      GsppEcole @relation(fields: [ecoleId], references: [id], onDelete: Cascade)
+  appareilId String
+  action     String
+  revision   Int?
+  taille     Int?
+  resultat   String
+  createdAt  DateTime  @default(now())
+
+  @@index([appareilId, action, createdAt])
+  @@index([ecoleId, createdAt])
 }
