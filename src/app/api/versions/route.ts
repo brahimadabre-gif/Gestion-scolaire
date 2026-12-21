@@ -2,16 +2,16 @@ import { db } from "@/lib/db";
 import { ok, handle, withPublicLicenseCors } from "@/lib/api-helpers";
 
 const currentRelease = {
-  id: "release-2.3.49",
-  version: "2.3.49",
+  id: "release-2.3.50",
+  version: "2.3.50",
   channel: "stable",
-  releaseDate: new Date("2026-12-20T00:00:00.000Z"),
+  releaseDate: new Date("2026-12-21T00:00:00.000Z"),
   fileSizeMb: 15.1,
   minOs: "Android 5.1 ou supérieur, téléphone ou tablette",
   installerName: "APK Android",
-  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.49.apk",
-  changelog: "## Version 2.3.49 (Android)\n- Améliorations de la saisie des notes et des paramètres.\n- Corrections et optimisations.",
-  md5: "61ff72aca11dec31bd1360e36956d920",
+  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.50.apk",
+  changelog: "## Version 2.3.50 (Android)\n- Améliorations des paramètres.\n- Corrections et optimisations.",
+  md5: "60a0b76df3ed16185e860103329cc066",
   downloads: 0,
   active: true,
   createdAt: new Date("2026-12-12T00:00:00.000Z"),
