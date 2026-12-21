@@ -31,7 +31,9 @@ export async function POST(req: Request) {
     const comptes = corps.comptes.filter((c) => roleAccepte(c.role));
     const idAdmin = normaliserIdentifiant(corps.admin.username);
     const admin = comptes.find((c) => normaliserIdentifiant(c.username) === idAdmin);
-    if (!admin || !estAdmin(admin.role) || admin.active === false) return fail("Seul un compte administrateur peut inscrire l'école.", 403);
+    // (21/12/2026) Ou l'enseignant seul : premier compte de l'appareil (isPrimary), unique compte envoyé.
+    const enseignantSeul = !!admin && admin.role === "enseignant" && admin.isPrimary === true && comptes.length === 1;
+    if (!admin || !(estAdmin(admin.role) || enseignantSeul) || admin.active === false) return fail("Seul un compte administrateur peut inscrire l'école.", 403);
     if (!(await verifierEmpreinte(corps.admin.password, admin.passwordHash))) return fail("Mot de passe incorrect.", 401);
 
     // Identifiants en double dans l'envoi : refusés tout de suite.
