@@ -587,3 +587,21 @@ model GsppEtatJournal {
   @@index([appareilId, action, createdAt])
   @@index([ecoleId, createdAt])
 }
+
+// Comptes développeur temporaires (20/12/2026) : créés dans l'espace admin pour une durée choisie.
+// Le logiciel vérifie le compte en ligne une fois, reçoit un ticket signé (heure de fin), puis se
+// déconnecte seul à l'expiration, même sans Internet. Un compte ne sert que sur le premier appareil.
+model GsppDevTemporaire {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  passwordHash Json // { salt, hash, iterations }
+  expireLe     DateTime
+  appareil     String? // premier appareil qui s'en est servi
+  utiliseLe    DateTime?
+  revoqueLe    DateTime?
+  note         String?
+  creePar      String
+  createdAt    DateTime  @default(now())
+
+  @@index([expireLe])
+}
