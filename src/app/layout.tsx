@@ -79,6 +79,9 @@ const jsonLd = {
   ],
 };
 
+// Thème posé avant le premier affichage : sans lui, une image claire peut passer avant le script de next-themes.
+const THEME_IMMEDIAT = `try{var t=localStorage.getItem("theme")||"light";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(t==="light"||t==="dark"||t==="confort"){var r=document.documentElement;r.classList.add(t);if(t!=="confort")r.style.colorScheme=t}}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -87,6 +90,7 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_IMMEDIAT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
