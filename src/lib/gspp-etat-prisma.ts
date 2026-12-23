@@ -60,8 +60,8 @@ export const depotPrisma: DepotEtat = {
   async purgerIncomplets(ecoleId, avant) {
     await db.gsppEtat.deleteMany({ where: { ecoleId, revision: 0, createdAt: { lt: avant } } });
   },
-  async purgerRevisions(ecoleId, perimetre, jusqua) {
-    await db.gsppEtat.deleteMany({ where: { ecoleId, perimetre, revision: { gt: 0, lte: jusqua } } });
+  async purgerRevisions(ecoleId, perimetre, revisions) {
+    await db.gsppEtat.deleteMany({ where: { ecoleId, perimetre, revision: { in: revisions.filter((r) => r > 0) } } });
   },
   async historique(ecoleId, perimetre) {
     const r = await db.gsppEtat.findMany({

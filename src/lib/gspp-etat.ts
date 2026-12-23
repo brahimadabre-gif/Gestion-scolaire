@@ -7,6 +7,7 @@ import { z } from "zod";
 export const MORCEAU_ETAT_MAX = 3_000_000; // caractères base64 par morceau
 export const PARTIES_ETAT_MAX = 30; // ≈ 90 Mo compressés : très au-delà d'une école sans photos
 export const REVISIONS_GARDEES = 10;
+export const JOURS_GARDES = 14; // en plus : la dernière version de chaque jour (synchronisation automatique, 23/12/2026)
 export const INCOMPLET_MINUTES = 60;
 export const DEPOTS_PAR_HEURE = 60;
 export const JOURNAL_JOURS = 30;
@@ -32,7 +33,7 @@ export interface DepotEtat {
   marquerRevision(ecoleId: string, groupe: string, revision: number): Promise<void>;
   supprimerGroupe(ecoleId: string, groupe: string): Promise<void>;
   purgerIncomplets(ecoleId: string, avant: Date): Promise<void>;
-  purgerRevisions(ecoleId: string, perimetre: string, jusqua: number): Promise<void>;
+  purgerRevisions(ecoleId: string, perimetre: string, revisions: number[]): Promise<void>;
   historique(ecoleId: string, perimetre: string | null): Promise<InfosGroupe[]>;
   journal(e: { ecoleId: string; appareilId: string; action: string; revision?: number | null; taille?: number | null; resultat: string }): Promise<void>;
   compterJournal(appareilId: string, action: string, depuis: Date): Promise<number>;
@@ -80,6 +81,18 @@ const vue = (i: InfosGroupe) => ({
   revision: i.revision, perimetre: i.perimetre, total: i.total, tailleBrute: i.tailleBrute, eleves: i.eleves, classes: i.classes,
   versionLogiciel: i.versionLogiciel, auteur: i.auteur, date: i.createdAt,
 });
+
+// Gardées : les 10 dernières, puis la dernière de chaque jour pendant 14 jours.
+export function revisionsAPurger(liste: { revision: number; createdAt: Date }[], maintenant: Date): number[] {
+  const limite = maintenant.getTime() - JOURS_GARDES * 86400e3;
+  const jours = new Set<string>();
+  return [...liste].sort((a, b) => b.revision - a.revision).filter((r, i) => {
+    const jour = r.createdAt.toISOString().slice(0, 10);
+    const derniereDuJour = !jours.has(jour);
+    jours.add(jour);
+    return !(i < REVISIONS_GARDEES || (derniereDuJour && r.createdAt.getTime() >= limite));
+  }).map((r) => r.revision);
+}
 
 export async function traiterEtat(depot: DepotEtat, moi: CompteEtat, appareilId: string, corps: CorpsEtat, maintenant = new Date()): Promise<Reponse> {
   const perimetre = perimetreDe(moi);
@@ -148,7 +161,10 @@ export async function traiterEtat(depot: DepotEtat, moi: CompteEtat, appareilId:
   const nouvelle = actuelle + 1;
   if (!(await depot.avancerTete(ecoleId, perimetre, actuelle, { revision: nouvelle, groupe: corps.groupe, total: corps.total }))) return rafraichir();
   await depot.marquerRevision(ecoleId, corps.groupe, nouvelle);
-  if (nouvelle > REVISIONS_GARDEES) await depot.purgerRevisions(ecoleId, perimetre, nouvelle - REVISIONS_GARDEES);
+  if (nouvelle > REVISIONS_GARDEES) {
+    const vieilles = revisionsAPurger(await depot.historique(ecoleId, perimetre), maintenant);
+    if (vieilles.length) await depot.purgerRevisions(ecoleId, perimetre, vieilles);
+  }
   await depot.journal({ ecoleId, appareilId, action: "depot", revision: nouvelle, taille: corps.contenu.length, resultat: "ok" });
   await depot.purgerJournal(ecoleId, new Date(maintenant.getTime() - JOURNAL_JOURS * 86400e3));
   return reussi({ partie: corps.partie, recus, complete: true, revision: nouvelle, perimetre });

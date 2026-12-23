@@ -47,7 +47,7 @@ function base() {
     async marquerRevision(e, g, r) { morceaux.forEach(m => { if (m.ecoleId === e && m.groupe === g) m.revision = r; }); },
     async supprimerGroupe(e, g) { for (let i = morceaux.length - 1; i >= 0; i--) if (morceaux[i].ecoleId === e && morceaux[i].groupe === g && morceaux[i].revision === 0) morceaux.splice(i, 1); },
     async purgerIncomplets(e, avant) { for (let i = morceaux.length - 1; i >= 0; i--) if (morceaux[i].ecoleId === e && morceaux[i].revision === 0 && morceaux[i].createdAt < avant) morceaux.splice(i, 1); },
-    async purgerRevisions(e, p, j) { for (let i = morceaux.length - 1; i >= 0; i--) { const m = morceaux[i]; if (m.ecoleId === e && m.perimetre === p && m.revision > 0 && m.revision <= j) morceaux.splice(i, 1); } },
+    async purgerRevisions(e, p, j) { for (let i = morceaux.length - 1; i >= 0; i--) { const m = morceaux[i]; if (m.ecoleId === e && m.perimetre === p && m.revision > 0 && j.includes(m.revision)) morceaux.splice(i, 1); } },
     async historique(e, p) { return morceaux.filter(m => m.ecoleId === e && m.partie === 0 && m.revision > 0 && (!p || m.perimetre === p)).map(infos); },
     async journal(x) { journal.push({ ...x, createdAt: d.horloge() }); },
     async compterJournal(a, act, depuis) { return journal.filter(j => j.appareilId === a && j.action === act && j.createdAt >= depuis).length; },
@@ -165,6 +165,18 @@ await test("10 révisions gardées, les plus anciennes effacées ; version ancie
   assert.deepEqual(h.map(x => x.revision), [13, 12, 11, 10, 9, 8, 7, 6, 5, 4]);
   assert.equal((await appel(d, directeur, "PC", { action: "morceau", revision: 4, partie: 0 })).donnees.contenu, "UjED");
   assert.equal((await appel(d, directeur, "PC", { action: "morceau", revision: 3, partie: 0 })).statut, 404);
+});
+
+await test("synchronisation automatique : dernière version de chaque jour gardée 14 jours", async () => {
+  const d = base(), fin = Date.UTC(2026, 11, 23, 18);
+  let rev = 0;
+  for (let j = 20; j >= 0; j--) for (let k = 0; k < 12; k++) {
+    d.horloge = () => new Date(fin - j * 86400e3 - (11 - k) * 600e3);
+    assert.ok((await dep(d, directeur, "PC", "jour" + String(rev).padStart(6, "0"), rev)).ok); rev++;
+  }
+  const h = (await appel(d, directeur, "PC", { action: "historique" })).donnees.revisions.map(x => x.revision);
+  assert.deepEqual(h.slice(0, 10), Array.from({ length: 10 }, (_, i) => rev - i));
+  assert.deepEqual(h.slice(10), Array.from({ length: 14 }, (_, i) => rev - 12 * (i + 1)));
 });
 
 await test("contrôles : base64, taille, morceaux, fréquence, envoi abandonné", async () => {
