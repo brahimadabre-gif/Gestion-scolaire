@@ -11,7 +11,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-auto border-t bg-muted/40 safe-bottom">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-32 sm:px-6 sm:pb-24 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           {/* Marque */}
           <div>
@@ -96,7 +96,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t pt-6 sm:flex-row">
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground" suppressHydrationWarning>
             © {new Date().getFullYear()} {SITE.name}. Tous droits réservés.
           </p>
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">

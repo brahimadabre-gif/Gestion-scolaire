@@ -2,16 +2,16 @@ import { db } from "@/lib/db";
 import { ok, handle, withPublicLicenseCors } from "@/lib/api-helpers";
 
 const currentRelease = {
-  id: "release-2.3.54",
-  version: "2.3.54",
+  id: "release-2.3.54.1",
+  version: "2.3.54.1",
   channel: "stable",
   releaseDate: new Date("2026-12-23T00:00:00.000Z"),
   fileSizeMb: 15.1,
   minOs: "Android 5.1 ou supérieur, téléphone ou tablette",
   installerName: "APK Android",
-  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.54.apk",
-  changelog: "## Version 2.3.54 (Android)\n- Synchronisation automatique du compte entre vos appareils.\n- Corrections et optimisations.",
-  md5: "99cb45d4dd0ebccfad7670aa8ad27190",
+  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.54.1.apk",
+  changelog: "## Version 2.3.54.1 (Android)\n- Logo de l'école sur les cartes scolaires.\n- Corrections et optimisations.",
+  md5: "2286fba69aaf88675c9fab6ed1c25ced",
   downloads: 0,
   active: true,
   createdAt: new Date("2026-12-12T00:00:00.000Z"),

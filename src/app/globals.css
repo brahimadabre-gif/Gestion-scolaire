@@ -247,6 +247,27 @@ html.confort::after {
 body.avec-offre-bar { padding-bottom: 5.5rem; }
 @media (min-width: 640px) { body.avec-offre-bar { padding-bottom: 3.5rem; } }
 
+/* ── Bouton flottant « Groupe WhatsApp » : au-dessus de la barre du bas ── */
+.bouton-wa { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); transition: bottom .25s ease, background-color .2s ease, transform .2s ease; }
+body.avec-offre-bar .bouton-wa { bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+/* Le texte reste replié et ne s'ouvre que sous la souris (ou au clavier) */
+.bouton-wa-texte { max-width: 0; padding: 0; opacity: 0; overflow: hidden; transition: max-width .3s cubic-bezier(.2,.7,.2,1), padding .3s cubic-bezier(.2,.7,.2,1), opacity .2s ease; }
+.bouton-wa:focus-visible .bouton-wa-texte { max-width: 12rem; padding: 0 1.25rem 0 .75rem; opacity: 1; }
+@media (hover: hover) { .bouton-wa:hover .bouton-wa-texte { max-width: 12rem; padding: 0 1.25rem 0 .75rem; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bouton-wa, .bouton-wa-texte { transition: none; } }
+
+/* ── Neige de Noël : petit flocon « Arrêter la neige » (texte sous la souris) ── */
+.neige-stop { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); transition: bottom .25s ease, background-color .2s ease; }
+body.avec-offre-bar .neige-stop { bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+/* Téléphone : au-dessus du bouton WhatsApp, pour ne cacher aucun texte à gauche */
+@media (max-width: 639px) {
+  .neige-stop { left: auto; right: 1.625rem; bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+  body.avec-offre-bar .neige-stop { bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px)); }
+}
+.neige-stop-texte { max-width: 0; opacity: 0; overflow: hidden; transition: max-width .3s cubic-bezier(.2,.7,.2,1), margin .3s cubic-bezier(.2,.7,.2,1), opacity .2s ease; }
+.neige-stop:focus-visible .neige-stop-texte { max-width: 9rem; margin: 0 .25rem 0 .45rem; opacity: 1; }
+@media (hover: hover) { .neige-stop:hover .neige-stop-texte { max-width: 9rem; margin: 0 .25rem 0 .45rem; opacity: 1; } }
+
 /* ── Vitrine de l'accueil (maquette P2) : démo Wi-Fi, parcours, galerie ── */
 .vt-pile { display: grid; }
 .vt-pile > * { grid-area: 1 / 1; }

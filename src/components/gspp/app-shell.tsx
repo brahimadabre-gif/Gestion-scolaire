@@ -20,6 +20,8 @@ import { GuidePage } from "./pages/guide";
 import { DocumentsPage } from "./pages/documents";
 import { VideosPage } from "./pages/videos";
 import { CantineBar } from "./cantine-bar";
+import { WhatsAppBouton } from "./whatsapp-bouton";
+import { NeigeNoel } from "./neige-noel";
 import { VisitTracker } from "./visit-tracker";
 import { FaqPage } from "./pages/faq";
 import { SupportPage } from "./pages/support";
@@ -154,6 +156,8 @@ function Shell() {
         <Routes />
       </div>
       <SiteFooter />
+      <NeigeNoel />
+      <WhatsAppBouton />
       <CantineBar />
     </>
   );

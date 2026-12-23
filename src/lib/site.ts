@@ -11,6 +11,8 @@ export const SITE = {
   url: "https://gestionscolaire.pro",
   email: "brahimadabre@yahoo.com",
   phone: "+2250709933364",
+  // Lien d'invitation du groupe WhatsApp (le même que dans le logiciel)
+  whatsappGroup: "https://chat.whatsapp.com/IYvJwG2v0192tGbuouqmSx",
   city: "Abidjan, Côte d'Ivoire",
   // Éditeur légal (mentions légales). Ajoutez ici votre statut et vos numéros
   // RCCM / NCC si vous en disposez, par ex. "Brahima Dabre, entreprise individuelle — RCCM CI-ABJ-…".
