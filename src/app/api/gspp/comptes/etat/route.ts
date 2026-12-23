@@ -6,7 +6,7 @@ import { depotPrisma } from "@/lib/gspp-etat-prisma";
 // POST /api/gspp/comptes/etat — synchronisation du compte entre ses appareils (19/12/2026).
 // En-tête x-gspp-jeton. Direction : état « ecole » ; enseignant : état de SA classe (déduite du compte).
 // Actions :
-// - lire       : { connue? } — dernière révision (ou « à jour ») et ses informations ;
+// - lire       : { connue?, vierge? } — dernière révision (ou « à jour ») et ses informations ;
 // - morceau    : { revision, partie } — un morceau d'une révision gardée ;
 // - deposer    : { groupe, partie, total, depuisRevision, contenu, infos } — au dernier morceau, la
 //                révision avance seulement si personne n'a déposé depuis « depuisRevision » ;

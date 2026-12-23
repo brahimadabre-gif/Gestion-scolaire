@@ -1,8 +1,10 @@
 import { z } from "zod";
+import { etatDeClasse } from "@/lib/gspp-etat-classe";
 
 // Synchronisation du compte (19/12/2026) : « état de l'école » partagé par les appareils d'un compte.
 // Logique pure, sans accès direct à la base : elle passe par un DepotEtat (Prisma en ligne,
-// mémoire dans les tests : tests/gspp-etat.test.mjs). Le contenu des états n'est jamais lu ici.
+// mémoire dans les tests : tests/gspp-etat.test.mjs). Le contenu des états n'est pas lu ici, sauf une fois
+// pour préparer la classe d'un enseignant dont l'appareil est vide (gspp-etat-classe.ts, 23/12/2026).
 
 export const MORCEAU_ETAT_MAX = 3_000_000; // caractères base64 par morceau
 export const PARTIES_ETAT_MAX = 30; // ≈ 90 Mo compressés : très au-delà d'une école sans photos
@@ -57,7 +59,7 @@ const infosSchema = z.object({
   versionLogiciel: z.string().trim().max(30).optional(),
 });
 export const corpsEtatSchema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("lire"), connue: z.number().int().min(0).optional() }),
+  z.object({ action: z.literal("lire"), connue: z.number().int().min(0).optional(), vierge: z.boolean().optional() }),
   z.object({ action: z.literal("morceau"), revision: z.number().int().min(1), partie: z.number().int().min(0).max(PARTIES_ETAT_MAX - 1) }),
   z.object({
     action: z.literal("deposer"),
@@ -94,6 +96,34 @@ export function revisionsAPurger(liste: { revision: number; createdAt: Date }[],
   }).map((r) => r.revision);
 }
 
+// Enseignant sur un appareil VIDE, dont la classe n'a jamais été envoyée sous son compte : elle est tirée du
+// dernier état de la direction. Une classe déjà en ligne n'est jamais remplacée.
+async function preparerClasse(depot: DepotEtat, moi: CompteEtat, appareilId: string, perimetre: string): Promise<void> {
+  const ecole = await depot.tete(moi.ecoleId, "ecole");
+  if (!ecole) return;
+  const infos = await depot.infosGroupe(moi.ecoleId, ecole.groupe);
+  let source = "";
+  for (let p = 0; p < ecole.total; p++) {
+    const m = await depot.lireMorceau(moi.ecoleId, ecole.groupe, p);
+    if (m === null) return;
+    source += m;
+  }
+  const e = await etatDeClasse(source, perimetre.slice("classe:".length));
+  if (!e) return;
+  const total = Math.ceil(e.contenu.length / MORCEAU_ETAT_MAX), groupe = "classe_" + crypto.randomUUID().replace(/-/g, "");
+  for (let partie = 0; partie < total; partie++) {
+    await depot.ecrireMorceau({
+      ecoleId: moi.ecoleId, perimetre, groupe, partie, total, depuisRevision: 0,
+      contenu: e.contenu.slice(partie * MORCEAU_ETAT_MAX, (partie + 1) * MORCEAU_ETAT_MAX),
+      tailleBrute: e.tailleBrute, eleves: e.eleves, classes: 1, versionLogiciel: infos?.versionLogiciel || null,
+      deCompteId: moi.id, deAppareilId: appareilId, auteur: infos?.auteur || "Direction",
+    });
+  }
+  // Deux appareils neufs en même temps : un seul crée la version 1, l'autre la lira.
+  if (await depot.avancerTete(moi.ecoleId, perimetre, 0, { revision: 1, groupe, total })) await depot.marquerRevision(moi.ecoleId, groupe, 1);
+  else await depot.supprimerGroupe(moi.ecoleId, groupe);
+}
+
 export async function traiterEtat(depot: DepotEtat, moi: CompteEtat, appareilId: string, corps: CorpsEtat, maintenant = new Date()): Promise<Reponse> {
   const perimetre = perimetreDe(moi);
   if (!perimetre) return refus(403, "Ce compte n'a pas de classe attribuée : la synchronisation n'est pas possible.");
@@ -101,7 +131,12 @@ export async function traiterEtat(depot: DepotEtat, moi: CompteEtat, appareilId:
 
   // « ecole » : identifiant fixe de l'école (le code école peut changer une fois, quand l'école reçoit son nom).
   if (corps.action === "lire") {
-    const t = await depot.tete(ecoleId, perimetre);
+    let t = await depot.tete(ecoleId, perimetre);
+    if (!t && corps.vierge && perimetre !== "ecole") {
+      // Un échec ici ne bloque pas l'enseignant : il voit « rien en ligne », comme avant.
+      try { await preparerClasse(depot, moi, appareilId, perimetre); t = await depot.tete(ecoleId, perimetre); }
+      catch (e) { console.error("Préparation de la classe impossible :", e instanceof Error ? e.message : e); }
+    }
     if (!t) return reussi({ perimetre, ecole: ecoleId, revision: 0, vide: true });
     const infos = await depot.infosGroupe(ecoleId, t.groupe);
     // Réparation : tête avancée mais morceaux pas encore marqués (coupure entre les deux écritures).

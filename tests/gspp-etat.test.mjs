@@ -61,7 +61,7 @@ const ensCM1 = { id: "c_ens", ecoleId: "E1", role: "enseignant", assignedClass: 
 const sansClasse = { id: "c_ens2", ecoleId: "E1", role: "enseignant", assignedClass: "", username: "ens2" };
 const autreEcole = { id: "c_x", ecoleId: "E2", role: "directeur", assignedClass: null, username: "x" };
 const infos = { tailleBrute: 100, eleves: 2, classes: 1, versionLogiciel: "2.3.45" };
-const appel = (d, moi, app, corps) => L.traiterEtat(d, moi, app, L.corpsEtatSchema.parse(corps));
+const appel = (d, moi, app, corps) => L.traiterEtat(d, moi, app, L.corpsEtatSchema.parse(corps), d.horloge());
 const dep = (d, moi, app, groupe, depuis, partie = 0, total = 1, contenu = "QUJD") =>
   appel(d, moi, app, { action: "deposer", groupe, partie, total, depuisRevision: depuis, contenu, infos });
 
@@ -272,6 +272,50 @@ await test("bout à bout : dépôt concurrent → rafraîchir → fusion sans pe
   await synchroniser(d, directeur, "PC", pc);
   await synchroniser(d, directeur, "TEL", tel);
   for (const a of [pc, tel]) { assert.equal(a.data.grades.a.s.c, 7); assert.equal(a.data.grades.b.s.c, 9); }
+});
+
+await test("enseignant, appareil vide : sa classe est tirée de l'état de la direction, et rien d'autre", async () => {
+  const d = base();
+  const eleves = [], notes = {};
+  for (let i = 0; i < 40; i++) { eleves.push({ id: "e" + i, lastName: "NOM" + i, firstName: "Awa", level: i % 2 ? "CM1" : "CM2" }); notes["e" + i] = { s1: { c1: i % 20 } }; }
+  const pc = { data: { schoolInfo: { name: "EPP Fictive" }, students: eleves, grades: notes, subjects: [{ id: "s1", name: "Maths" }], levels: ["CM1", "CM2"],
+    teacherNames: { CM1: "YAO", CM2: "KONE" }, teacherPhones: { CM1: "01", CM2: "SECRET-TEL" }, teacherDossiers: { CM2: { note: "SECRET-DOSSIER" } }, teacherDirectory: [{ id: "t1", name: "SECRET-ANNUAIRE" }],
+    formerStudents: [{ id: "f1", lastName: "SECRET-ANCIEN" }], exceptionAdmissions: { e1: true, e2: true }, epsGroups: { "2026-2027|CM1": { studentIds: ["e1"] }, "2026-2027|CM2": { studentIds: ["SECRET-EPS"] } } },
+    extras: { signatures: { directeur: "SECRET-SIGNATURE", enseignants: { CM1: "sig-cm1", CM2: "SECRET-SIG-CM2" } }, caisse: { operations: { o1: { id: "o1", libelle: "SECRET-CAISSE" } } }, renforcement: { cours: { r1: { id: "r1", nom: "SECRET-COURS" } } }, archives: { z1: { id: "z1", nom: "SECRET-ARCHIVE" } } } };
+  await synchroniser(d, directeur, "PC", pc, undefined, 400);
+  // Appareil non vide (ou logiciel plus ancien) : rien n'est préparé.
+  assert.equal((await appel(d, ensCM1, "E", { action: "lire", connue: 0 })).donnees.vide, true);
+  assert.equal((await appel(d, ensCM1, "E", { action: "lire", connue: 0, vierge: false })).donnees.vide, true);
+  // Deux appareils neufs en même temps : une seule version, la même pour les deux.
+  const [l, l2] = (await Promise.all(["E", "E2"].map(a => appel(d, ensCM1, a, { action: "lire", connue: 0, vierge: true })))).map(r => r.donnees);
+  assert.equal(l.revision, 1); assert.equal(l2.revision, 1); assert.equal(l.eleves, 20); assert.equal(l.perimetre, "classe:CM1");
+  assert.equal(new Set(d.morceaux.filter(m => m.perimetre === "classe:CM1").map(m => m.groupe)).size, 1);
+  let b64 = ""; for (let p = 0; p < l.total; p++) b64 += (await appel(d, ensCM1, "E", { action: "morceau", revision: 1, partie: p })).donnees.contenu;
+  const texte = zlib.gunzipSync(Buffer.from(b64, "base64")).toString("utf8");
+  assert.ok(!texte.includes("SECRET"), "aucune donnée réservée à la direction ou aux collègues");
+  const tel = { data: { students: [], grades: {} }, extras: {} };
+  S.appliquer(tel.data, tel.extras, S.analyser(tel.data, tel.extras, JSON.parse(texte), { perimetre: l.perimetre, ecole: "" }), { tout: "enLigne" }); S.noterRevision(tel.data, 1);
+  assert.deepEqual(tel.data.students, eleves.filter(e => e.level === "CM1"));
+  assert.deepEqual(tel.data.grades, Object.fromEntries(eleves.filter(e => e.level === "CM1").map(e => [e.id, notes[e.id]])));
+  assert.deepEqual(tel.data.exceptionAdmissions, { e1: true }); assert.deepEqual(tel.data.teacherNames, { CM1: "YAO" });
+  assert.equal(tel.extras.signatures.enseignants.CM1, "sig-cm1"); assert.equal(tel.extras.signatures.directeur, undefined);
+  assert.equal(S.aDeposer(tel.data, tel.extras, { perimetre: "classe:CM1" }), 0, "rien à renvoyer après la réception");
+  // La classe de l'enseignant n'est plus jamais remplacée par celle de la direction.
+  tel.data.grades.e1.s1.c1 = 17; await synchroniser(d, ensCM1, "E", tel);
+  pc.data.grades.e1.s1.c1 = 3; await synchroniser(d, directeur, "PC", pc);
+  assert.equal((await appel(d, ensCM1, "E3", { action: "lire", connue: 0, vierge: true })).donnees.revision, 2);
+});
+
+await test("enseignant, appareil vide : autre école, classe sans élève, état illisible → « rien en ligne »", async () => {
+  const d = base();
+  assert.equal((await appel(d, ensCM1, "E", { action: "lire", vierge: true })).donnees.vide, true, "aucun état de direction");
+  await dep(d, directeur, "PC", "groupe0400", 0, 0, 1, "RElS");
+  const erreur = console.error; console.error = () => {};
+  assert.equal((await appel(d, ensCM1, "E", { action: "lire", vierge: true })).donnees.vide, true, "illisible : pas d'erreur");
+  console.error = erreur;
+  assert.equal((await appel(d, { ...ensCM1, ecoleId: "E2" }, "E", { action: "lire", vierge: true })).donnees.vide, true);
+  await synchroniser(d, directeur, "PC2", { data: { students: [], grades: {} }, extras: {} }).catch(() => {});
+  assert.ok(!d.morceaux.some(m => m.perimetre.startsWith("classe:")));
 });
 
 console.log(count + " tests réussis (route état de l'école)");

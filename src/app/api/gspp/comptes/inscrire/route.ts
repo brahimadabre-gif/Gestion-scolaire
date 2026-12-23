@@ -9,15 +9,26 @@ import {
 
 // POST /api/gspp/comptes/inscrire — met l'école et ses comptes en ligne (première fois).
 // Appelé par le PC du directeur. Corps :
-// { ecole: { nom, ville? }, comptes: [comptes du logiciel], admin: { username, password } }
-// Le mot de passe de l'administrateur prouve qu'il est bien le titulaire du compte
+// { ecole: { nom, ville? }, comptes: [comptes du logiciel], admin: { username, password? } }
+// Le mot de passe de l'administrateur, s'il est envoyé, prouve qu'il est bien le titulaire du compte
 // (vérifié contre l'empreinte envoyée) ; il n'est pas stocké.
 // Réponse : { codeEcole, jeton, comptes }.
 const corpsSchema = z.object({
   ecole: z.object({ nom: z.string().trim().min(2).max(160), ville: z.string().trim().max(120).nullish() }),
   comptes: z.array(compteSchema).min(1).max(300),
-  admin: z.object({ username: z.string().trim().min(1).max(80), password: z.string().min(1).max(200) }),
+  admin: z.object({ username: z.string().trim().min(1).max(80), password: z.string().min(1).max(200).nullish() }),
 });
+
+// Même numéro de compte, ou même identifiant avec la même empreinte de mot de passe.
+async function dejaEnLigne(comptes: z.infer<typeof compteSchema>[]) {
+  const trouves = await db.gsppCompte.findMany({
+    where: { OR: [{ localId: { in: comptes.map((c) => c.id) } }, { username: { in: comptes.map((c) => normaliserIdentifiant(c.username)) } }] },
+    select: { localId: true, username: true, passwordHash: true },
+  });
+  return trouves.some((t) => comptes.some((c) =>
+    c.id === t.localId ||
+    (normaliserIdentifiant(c.username) === t.username && (t.passwordHash as { hash?: string } | null)?.hash === c.passwordHash.hash)));
+}
 
 export async function POST(req: Request) {
   return withPublicLicenseCors(await handle(async () => {
@@ -34,7 +45,13 @@ export async function POST(req: Request) {
     // (21/12/2026) Ou l'enseignant seul : premier compte de l'appareil (isPrimary), unique compte envoyé.
     const enseignantSeul = !!admin && admin.role === "enseignant" && admin.isPrimary === true && comptes.length === 1;
     if (!admin || !(estAdmin(admin.role) || enseignantSeul) || admin.active === false) return fail("Seul un compte administrateur peut inscrire l'école.", 403);
-    if (!(await verifierEmpreinte(corps.admin.password, admin.passwordHash))) return fail("Mot de passe incorrect.", 401);
+    // (23/12/2026) Sans mot de passe : mise en ligne automatique d'une école NOUVELLE seulement.
+    // Si un des comptes envoyés est déjà en ligne, il faut se connecter avec le mot de passe.
+    if (corps.admin.password) {
+      if (!(await verifierEmpreinte(corps.admin.password, admin.passwordHash))) return fail("Mot de passe incorrect.", 401);
+    } else if (await dejaEnLigne(comptes)) {
+      return fail("Ce compte est déjà en ligne : confirmez votre mot de passe.", 409, { dejaEnLigne: true });
+    }
 
     // Identifiants en double dans l'envoi : refusés tout de suite.
     const vus = new Set<string>();
