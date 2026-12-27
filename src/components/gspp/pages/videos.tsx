@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { Link } from "../router";
 import { trackVisit } from "../visit-tracker";
 import {
-  PUBLISHED_VIDEOS, TUTORIAL_VIDEOS, VIDEO_PLAYLISTS, YOUTUBE_CHANNEL, averageMinutes, videoThumb,
+  PUBLISHED_VIDEOS, TUTORIAL_VIDEOS, VIDEO_PLAYLISTS, YOUTUBE_CHANNEL, averageDuration, videoThumb,
   type TutorialVideo, type VideoPlaylist,
 } from "@/lib/videos";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -88,12 +88,12 @@ export function VideosPage() {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-orange-300">Portail vidéo</p>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem]">Voyez le logiciel en action</h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-              Chaque fonction expliquée en {averageMinutes()} minutes, pas à pas, avec des sous-titres en français.
+              Chaque fonction expliquée à voix haute, pas à pas, en une à deux minutes, avec le texte à l&apos;écran.
               Idéal pour former un enseignant ou découvrir le logiciel avant de l&apos;installer.
             </p>
             <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
               <div><dt className="sr-only">Vidéos</dt><dd className="text-3xl font-extrabold text-orange-300 tabular-nums">{PUBLISHED_VIDEOS.length}</dd><p className="text-xs text-white/70">vidéos</p></div>
-              <div><dt className="sr-only">Durée</dt><dd className="text-3xl font-extrabold text-orange-300">{averageMinutes()} min</dd><p className="text-xs text-white/70">en moyenne</p></div>
+              <div><dt className="sr-only">Durée</dt><dd className="text-3xl font-extrabold text-orange-300">{averageDuration()}</dd><p className="text-xs text-white/70">en moyenne</p></div>
               <div><dt className="sr-only">Prix</dt><dd className="text-3xl font-extrabold text-orange-300">100 %</dd><p className="text-xs text-white/70">gratuit</p></div>
             </dl>
             <label className="mt-7 flex max-w-lg items-center gap-2 rounded-full bg-white p-1.5 pl-4 text-foreground shadow-lg">
@@ -175,7 +175,7 @@ export function VideosPage() {
               <DialogDescription className="sr-only">{playing.summary}</DialogDescription>
               <div className="aspect-video overflow-hidden rounded-lg bg-black">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${playing.youtubeId}?autoplay=1&rel=0&cc_load_policy=1&hl=fr&cc_lang_pref=fr`}
+                  src={`https://www.youtube-nocookie.com/embed/${playing.youtubeId}?autoplay=1&rel=0&hl=fr&cc_lang_pref=fr`}
                   title={playing.title}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
