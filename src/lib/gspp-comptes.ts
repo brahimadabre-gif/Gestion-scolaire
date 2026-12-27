@@ -134,6 +134,34 @@ export function versLogiciel(c: GsppCompte) {
   };
 }
 
+// (23/12/2026) Écoles d'un compte dont le mot de passe vient d'être vérifié : nombre d'élèves en ligne et date,
+// pour retrouver la bonne école sur un autre appareil. « vide » : rien n'a jamais été envoyé.
+export async function ecolesDuCompte(comptes: (GsppCompte & { ecole: { code: string; nom: string } })[]) {
+  const ids = [...new Set(comptes.map((c) => c.ecoleId))];
+  const [tetes, sauvegardes, envois] = await Promise.all([
+    db.gsppEtatTete.findMany({ where: { ecoleId: { in: ids } }, select: { ecoleId: true, perimetre: true, groupe: true } }),
+    db.gsppSauvegarde.findMany({ where: { ecoleId: { in: ids } }, distinct: ["ecoleId"], select: { ecoleId: true } }),
+    db.gsppEnvoi.findMany({ where: { ecoleId: { in: ids } }, distinct: ["ecoleId"], select: { ecoleId: true } }),
+  ]);
+  const etats = tetes.length
+    ? await db.gsppEtat.findMany({ where: { partie: 0, OR: tetes.map((t) => ({ ecoleId: t.ecoleId, groupe: t.groupe })) }, select: { ecoleId: true, perimetre: true, eleves: true, createdAt: true } })
+    : [];
+  return comptes.map((c) => {
+    // Un enseignant ne voit que le nombre d'élèves de sa classe.
+    const classe = `classe:${c.assignedClass || ""}`;
+    const siens = etats.filter((e) => e.ecoleId === c.ecoleId && (estAdmin(c.role) || e.perimetre === classe));
+    const eleves = siens.reduce((n, e) => Math.max(n, e.eleves), 0);
+    const dates = siens.map((e) => e.createdAt.getTime());
+    return {
+      codeEcole: c.ecole.code,
+      nomEcole: c.ecole.nom,
+      eleves,
+      date: dates.length ? new Date(Math.max(...dates)).toISOString() : null,
+      vide: !etats.some((e) => e.ecoleId === c.ecoleId && e.eleves > 0) && ![...sauvegardes, ...envois].some((x) => x.ecoleId === c.ecoleId),
+    };
+  }).sort((a, b) => Number(a.vide) - Number(b.vide) || b.eleves - a.eleves);
+}
+
 // Comptes visibles par un appareil : tous pour un administrateur, le sien pour un enseignant.
 export async function comptesVisibles(compte: GsppCompte) {
   if (estAdmin(compte.role) && compte.active && !compte.supprimeLe) {
