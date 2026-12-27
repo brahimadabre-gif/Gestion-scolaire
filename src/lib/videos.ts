@@ -54,7 +54,7 @@ export const TUTORIAL_VIDEOS: TutorialVideo[] = [
   { number: 19, slug: "19-rapport-fin-annee", title: "Préparer le rapport de fin d'année", summary: "Résultats, compte rendu et permanence.", playlist: "Administration", duration: "1:12", youtubeId: "mt3hE-9_cpE" },
   { number: 20, slug: "20-passage-de-classe-classeur", title: "Passage de classe et archives", summary: "Les admis passent en classe supérieure, l'année est archivée.", playlist: "Administration", duration: "1:10", youtubeId: "YCUZ1zXWTC0" },
   { number: 21, slug: "21-sauvegarde-et-restauration", title: "Sauvegarder et restaurer les données", summary: "Ne plus jamais perdre une année de travail.", playlist: "Sauvegarde", duration: "1:15", youtubeId: "NoqRNcxEumo" },
-  { number: 22, slug: "22-synchroniser-plusieurs-appareils", title: "Synchroniser plusieurs appareils", summary: "Direction et enseignants travaillent ensemble.", playlist: "Sauvegarde", duration: "1:51", youtubeId: null },
+  { number: 22, slug: "22-synchroniser-plusieurs-appareils", title: "Synchroniser plusieurs appareils", summary: "Direction et enseignants travaillent ensemble.", playlist: "Sauvegarde", duration: "1:36", youtubeId: "MAP_0nSh3YM" },
 ];
 
 export const PUBLISHED_VIDEOS = TUTORIAL_VIDEOS.filter((v) => v.youtubeId);
