@@ -2,20 +2,20 @@ import { db } from "@/lib/db";
 import { ok, handle, withPublicLicenseCors } from "@/lib/api-helpers";
 
 const currentRelease = {
-  id: "release-2.3.54.1",
-  version: "2.3.54.1",
+  id: "release-2.3.55",
+  version: "2.3.55",
   channel: "stable",
-  releaseDate: new Date("2026-12-23T00:00:00.000Z"),
-  fileSizeMb: 15.1,
+  releaseDate: new Date("2027-01-02T00:00:00.000Z"),
+  fileSizeMb: 18,
   minOs: "Android 5.1 ou supérieur, téléphone ou tablette",
   installerName: "APK Android",
-  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.54.1.apk",
-  changelog: "## Version 2.3.54.1 (Android)\n- Logo de l'école sur les cartes scolaires.\n- Corrections et optimisations.",
-  md5: "2286fba69aaf88675c9fab6ed1c25ced",
+  downloadUrl: "/downloads/Gestion-Scolaire-Pro-v2.3.55.apk",
+  changelog: "## Version 2.3.55 (Android)\n- Aperçu du bulletin entier sur tous les écrans.\n- Corrections et optimisations.",
+  md5: "60a7fa8bb6b9eb04dace4b2ef66d03d9",
   downloads: 0,
   active: true,
   createdAt: new Date("2026-12-12T00:00:00.000Z"),
-  updatedAt: new Date("2026-12-23T00:00:00.000Z"),
+  updatedAt: new Date("2027-01-02T00:00:00.000Z"),
 };
 
 // Cantine Pro : dernière version publiée par plateforme. À mettre à jour à chaque nouveau setup ou APK
