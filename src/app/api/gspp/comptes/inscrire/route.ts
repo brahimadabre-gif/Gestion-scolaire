@@ -30,6 +30,11 @@ async function dejaEnLigne(comptes: z.infer<typeof compteSchema>[]) {
     (normaliserIdentifiant(c.username) === t.username && (t.passwordHash as { hash?: string } | null)?.hash === c.passwordHash.hash)));
 }
 
+// Un compte en ligne (d'une école quelconque) porte-t-il déjà cet identifiant ?
+async function identifiantConnu(username: string) {
+  return !!(await db.gsppCompte.findFirst({ where: { username, supprimeLe: null }, select: { id: true } }));
+}
+
 export async function POST(req: Request) {
   return withPublicLicenseCors(await handle(async () => {
     const client = req.headers.get("x-gspp-client");
@@ -51,6 +56,11 @@ export async function POST(req: Request) {
       if (!(await verifierEmpreinte(corps.admin.password, admin.passwordHash))) return fail("Mot de passe incorrect.", 401);
     } else if (await dejaEnLigne(comptes)) {
       return fail("Ce compte est déjà en ligne : confirmez votre mot de passe.", 409, { dejaEnLigne: true });
+    } else if (await identifiantConnu(idAdmin)) {
+      // (02/01/2027) Compte recréé sans Internet sur un autre appareil : même identifiant, mais ni le même
+      // numéro ni la même empreinte. Sans mot de passe, on ne sait pas si c'est la même personne : on le
+      // demande, au lieu de créer une école en double. Une école vraiment nouvelle est inscrite juste après.
+      return fail("Confirmez votre mot de passe pour retrouver votre école ou la mettre en ligne.", 409, { dejaEnLigne: true, confirmer: true });
     }
 
     // Identifiants en double dans l'envoi : refusés tout de suite.
